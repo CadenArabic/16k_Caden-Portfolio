@@ -35,9 +35,9 @@ Then open <http://localhost:4321>.
 
 | Section | What it controls |
 |---|---|
-| `identity` | Your name, role, headline, meta description, availability, years of experience |
+| `identity` | Your name, role, headline, meta description, availability, years of experience and the experience line |
 | `contact` | Discord, X, Talent Hub, Roblox profile, optional email — feeds every CTA on the site |
-| `pricing` | The monthly price cards (Scripting, UI, Scripting + UI) |
+| `pricing` | The monthly plan ($500 – $1,500) and what it includes |
 | `services` | The two "What I do" cards: a line, a checklist and the tools you use |
 | `about` | Bio paragraphs, the three quick facts, your 3-step process |
 | `games` | Universe IDs, place IDs, your role and what you built on each |
@@ -55,9 +55,11 @@ Whatever you wrap in `*asterisks*` turns green:
 headline: "Luau systems and *UI players love.*",
 ```
 
-`{games}`, `{visits}` and `{years}` in the headline, subline, description or bio
-are filled in for you: the number of games, their combined visits ("22M+"), and
-`yearsExperience`. No more hand-updating "14 of them are live".
+`{games}`, `{visits}` and `{experience}` in the headline, subline, description
+or bio are filled in for you: the number of games, their combined visits
+("22M+"), and the experience line ("Eight years making games, five of them
+scripting."). The stats row shows `yearsExperience` (8) with `yearsScripting`
+(5) in its label, so keep those in step with the line.
 
 ---
 
@@ -92,7 +94,11 @@ on what you built — this is the proof clients and raters look for):
   contribution: "Bow combat, lucky block rolls, damage and luck upgrades, rebirths." },
 ```
 
-`placeId` keeps the Play link working even when Roblox is unreachable. A game
+`placeId` keeps the Play link working even when Roblox is unreachable.
+
+Games are ordered by live players, then visits. To put a game first everywhere
+(hero deck, strip, top tiles), give it `pin: 1`, `pin: 2` and so on. Right now
+Scary Pizzeria is pinned first and Secret Obby second. A game
 that went private gets `closed: true`: it keeps its visits but shows "Closed"
 instead of a Play link.
 

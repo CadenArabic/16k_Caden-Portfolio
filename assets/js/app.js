@@ -34,6 +34,7 @@
     setBind("name", id.name);
     setBind("role", id.role);
     setBind("location", id.location);
+    setBind("proof-scripting", String(id.yearsScripting));
     setBind("availability", id.available ? id.availableText : id.unavailableText);
     setBind("subline", R.fill(id.subline, v));
     setBind("response-time", C.contact.responseTime || "");
@@ -99,7 +100,7 @@
   const STAT_KEYS = ["stat-visits", "stat-ccu", "stat-favs", "stat-games", "proof-years"];
   function primeNumbers() {
     if (FX.reduce) return;
-    STAT_KEYS.forEach((k) => bind(k).forEach((el) => { el.dataset.value = 0; el.textContent = k === "proof-years" ? "0+" : "0"; }));
+    STAT_KEYS.forEach((k) => bind(k).forEach((el) => { el.dataset.value = 0; el.textContent = "0"; }));
   }
 
   function paintNumbers(animate) {
@@ -111,7 +112,7 @@
     put("stat-ccu", t.playing, R.full);
     put("stat-favs", t.favorites, R.short);
     put("stat-games", (C.games || []).length, String);
-    put("proof-years", C.identity.yearsExperience, (n) => n + "+");
+    put("proof-years", C.identity.yearsExperience, String);
   }
 
   function paintStats(result) {

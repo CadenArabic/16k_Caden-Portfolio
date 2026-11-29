@@ -3,9 +3,9 @@
    Everything on the site reads from here. After editing, run
    `node tools/prerender.mjs` so the page source matches (see README).
 
-   {games}, {visits} and {years} in any text below are filled in for you:
-   the number of games listed, their combined visits ("22M+"), and
-   yearsExperience.
+   {games}, {visits} and {experience} in any text below are filled in for
+   you: the number of games listed, their combined visits ("22M+"), and the
+   experience line ("Eight years making games, five of them scripting.").
    ========================================================================= */
 
 window.CONFIG = {
@@ -19,13 +19,17 @@ window.CONFIG = {
     role:      "Roblox Scripter & UI Designer",
     // Anything between *asterisks* gets the accent colour.
     headline:  "Luau systems and *UI players love.*",
-    subline:   "I write the game logic and design the interfaces. My {games} games have {visits} visits.",
-    description: "Roblox scripter and UI designer for hire: Luau systems, data saving, shops, HUDs and menus. {games} games with {visits} visits. From $500 a month.",
+    subline:   "I write the game logic and design the interfaces. {experience}",
+    description: "Roblox scripter and UI designer for hire: Luau systems, data saving, shops, HUDs and menus. {experience} {games} games with {visits} visits. $500 to $1,500 a month.",
     available: true,
     availableText:   "Open for work",
     unavailableText: "Booked",
     location:  "GMT+1, remote",
-    yearsExperience: 4,
+    // The stats row shows yearsExperience; {experience} in any text prints
+    // the line below. Keep the two in step.
+    yearsExperience: 8,
+    yearsScripting:  5,
+    experience:      "Eight years making games, five of them scripting.",
   },
 
   /* ---------------------------------------------------------------------
@@ -46,9 +50,9 @@ window.CONFIG = {
      3. PRICING  (Contact tab). featured: true highlights a tier.
      ------------------------------------------------------------------ */
   pricing: [
-    { name: "Scripting",      price: "$500",   per: "/ month", text: "Game systems, data, monetization and anti-exploit" },
-    { name: "UI",             price: "$500",   per: "/ month", text: "HUDs, shops and menus, designed and wired up" },
-    { name: "Scripting + UI", price: "$1,000", per: "/ month", text: "Both, from the server code to the last button", featured: true },
+    { name: "Monthly plan", price: "$500 – $1,500", per: "/ month", featured: true,
+      text: "Scripting, UI or both. Where you land in the range depends on the scope, and we agree on it before I start.",
+      includes: ["Scripting, UI or both", "Price fixed before I start", "5-8 hours a day, 4-6 days a week", "Progress clips on Discord"] },
   ],
 
   /* ---------------------------------------------------------------------
@@ -90,7 +94,7 @@ window.CONFIG = {
      ------------------------------------------------------------------ */
   about: {
     bio: [
-      "I'm Caden, a Roblox scripter and UI designer. I've been making Roblox games for {years}+ years, and the {games} on this site have {visits} visits between them: simulators, tycoons, obbies, horror, escape and steal-a games.",
+      "I'm Caden, a Roblox scripter and UI designer. {experience} The {games} games on this site have {visits} visits between them: horror, obbies, simulators, tycoons, escape and steal-a games.",
       "I do two things: the Luau that runs the game and the UI players use to play it. Because the same person writes both, buttons, shops and HUDs are hooked up to real data from day one, with nothing lost between a designer and a scripter.",
     ],
     // Short facts shown next to the bio: when and how much you work.
@@ -101,7 +105,7 @@ window.CONFIG = {
     ],
     process: [
       { n: "01", title: "Scope", text: "We agree on the features, the deadline and the monthly price before I start." },
-      { n: "02", title: "Build", text: "I script and design in your place 5-8 hours a day and post progress clips on Discord." },
+      { n: "02", title: "Build", text: "In your project, 5-8 hours a day, progress clips on Discord." },
       { n: "03", title: "Ship",  text: "I test for exploits, data loss and phone screens, then hand over clean, organized code." },
     ],
   },
@@ -113,6 +117,8 @@ window.CONFIG = {
      `placeId` keeps the Play link working even when Roblox is unreachable.
      `closed: true` is for games that went private: they keep their visits
      but show "Closed" instead of a Play link.
+     `pin: 1`, `pin: 2`, ... puts a game first, in that order, everywhere
+     (hero deck, strip, top tiles). Unpinned games follow, most players first.
      ------------------------------------------------------------------ */
   games: [
     { universeId: 9160234761, placeId: 78758085598611, role: "Scripter",
@@ -121,7 +127,7 @@ window.CONFIG = {
       contribution: "Bubble wrap tower obby with poppable wrap and pick-your-own pop sounds." },   // Bubble Wrap ASMR Tower
     { universeId: 9488122827, placeId: 118638953131946, role: "Scripter",
       contribution: "Two-player Connect 4: turns, win detection and table matchmaking." },   // Four in a Row!
-    { universeId: 2576960132, placeId: 6790675778, role: "Scripter",
+    { universeId: 2576960132, placeId: 6790675778, role: "Scripter", pin: 2,
       contribution: "Obby stages, checkpoints and group-join rewards." },   // Secret Obby
     { universeId: 9508198844, placeId: 124101752948502, role: "Scripter",
       contribution: "Speed-per-step system, treadmills, jetpack upgrades and tsunami waves." },   // Escape Tsunami on Jetpack!
@@ -133,7 +139,7 @@ window.CONFIG = {
       contribution: "Katana combat, fling traps and free admin commands." },   // Samurai Troll Tower
     { universeId: 2778824421, placeId: 7161718519, role: "Scripter",
       contribution: "Weapons, destruction effects and admin events." },   // Destroy a Cute Axolotl!
-    { universeId: 10143449522, placeId: 101931368733728, role: "Scripter",
+    { universeId: 10143449522, placeId: 101931368733728, role: "Scripter", pin: 1,
       contribution: "Night-by-night survival loop with anomalies that change every day." },   // Scary Pizzeria: ANOMALIES
     { universeId: 8048361149, placeId: 96771164438323, role: "Scripter",
       contribution: "Buy, steal and defend celebrities: bases, income and fame upgrades." },   // Steal a Celebrity

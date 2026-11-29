@@ -234,7 +234,7 @@ ul, ol { list-style: none; padding: 0; }
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   border-block: 1px solid var(--border);
 }
-.stat { padding: 28px 24px; display: flex; flex-direction: column-reverse; gap: 6px; }
+.stat { padding: 28px 24px; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
 .stat + .stat { border-left: 1px solid var(--border); }
 .stat__val { font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 3vw, 42px); letter-spacing: -.03em; line-height: 1.05; display: flex; align-items: center; gap: 10px; }
 .stat__label { font-size: 13.5px; color: var(--text-3); }
@@ -478,8 +478,18 @@ ul, ol { list-style: none; padding: 0; }
 .contact__lede { color: var(--text-2); font-size: 17px; max-width: 50ch; }
 .pricing {
   width: min(920px, 100%); margin-top: 18px;
-  display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 14px; align-items: stretch;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: stretch;
 }
+.price.price--wide {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px 36px;
+  align-items: center; padding: 28px 30px;
+}
+.price__main { display: flex; flex-direction: column; gap: 6px; }
+.price--wide .price__val { font-size: clamp(30px, 4vw, 42px); }
+.price--wide .price__text { font-size: 15px; line-height: 1.55; max-width: 44ch; }
+.price__list { display: flex; flex-direction: column; gap: 10px; padding-left: 28px; border-left: 1px solid var(--border); }
+.price__list li { display: flex; gap: 10px; font-size: 14.5px; color: var(--text); }
+.price__list svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--accent); }
 .price { padding: 20px 22px; text-align: left; display: flex; flex-direction: column; gap: 6px; }
 .price--featured {
   border-color: rgb(94 243 154 / .4);
@@ -631,8 +641,8 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
   .timeline__step { padding-top: 0; }
   .timeline__node { left: -34px; top: 3px; }
   .pricing { grid-template-columns: 1fr; }
-  .price { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
-  .price__text { flex-basis: 100%; }
+  .price.price--wide { grid-template-columns: 1fr; padding: 22px 20px; }
+  .price__list { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--border); }
   .channels { grid-template-columns: 1fr 1fr; }
   .channel { padding: 12px; gap: 10px; }
   .channel__icon { width: 34px; height: 34px; border-radius: 10px; }

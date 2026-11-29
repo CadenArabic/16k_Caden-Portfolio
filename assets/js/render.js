@@ -44,7 +44,8 @@
     return Math.floor(n / mag) + unit + "+";
   }
 
-  /* {games}, {visits} and {years} in any config text are filled from real data. */
+  /* {games}, {visits}, {years}, {scripting} and {experience} in any config
+     text are filled from real data and the identity block. */
   function fill(text, vars) {
     return String(text == null ? "" : text).replace(/\{(\w+)\}/g, (m, k) =>
       vars && vars[k] != null ? vars[k] : m);
@@ -58,6 +59,8 @@
       games: (config.games || []).length,
       visits: totals && totals.visits ? plus(totals.visits) : "",
       years: config.identity.yearsExperience,
+      scripting: config.identity.yearsScripting,
+      experience: config.identity.experience || "",
     };
   }
 
@@ -117,15 +120,18 @@
         role: cfg.role || "",
         contribution: cfg.contribution || "",
         closed: Boolean(cfg.closed),
+        pin: cfg.pin || 0,
         url: placeId && !cfg.closed ? "https://www.roblox.com/games/" + placeId : null,
       };
     });
   }
 
-  /* Order: games with players online first (most players on top), then the
-     rest by visits, and closed games at the very end. */
+  /* Order: pinned games first (pin 1, 2, ...), then games with players online
+     (most players on top), then the rest by visits, closed games at the end. */
   function sortRows(rows) {
+    const rank = (g) => (g.pin ? g.pin : Infinity);
     return rows.slice().sort((a, b) =>
+      (rank(a) === rank(b) ? 0 : rank(a) < rank(b) ? -1 : 1) ||
       (a.closed - b.closed) ||
       ((b.playing || 0) - (a.playing || 0)) ||
       ((b.visits || 0) - (a.visits || 0)));
@@ -260,10 +266,13 @@
   }).join("");
 
   const pricing = (tiers) => (tiers || []).map((t, i) => `
-      <div class="price spot${t.featured ? " price--featured" : ""}" data-reveal style="--d:${i}">
-        <div class="price__name">${esc(t.name)}</div>
-        <div class="price__val"><span class="num">${esc(t.price)}</span><span class="price__per">${esc(t.per || "")}</span></div>
-        <div class="price__text">${esc(t.text)}</div>
+      <div class="price spot${t.featured ? " price--featured" : ""}${t.includes ? " price--wide" : ""}" data-reveal style="--d:${i}">
+        <div class="price__main">
+          <div class="price__name">${esc(t.name)}</div>
+          <div class="price__val"><span class="num">${esc(t.price)}</span><span class="price__per">${esc(t.per || "")}</span></div>
+          <div class="price__text">${esc(t.text)}</div>
+        </div>
+        ${t.includes ? `<ul class="price__list">${t.includes.map((it) => `<li>${icon("ic-check")}<span>${esc(it)}</span></li>`).join("")}</ul>` : ""}
       </div>`).join("");
 
   root.Render = {
