@@ -214,13 +214,33 @@ window.CONFIG = {
      Keep an even number of normal tiles so no row is left half empty.
      ------------------------------------------------------------------ */
   gallery: [
-    { src: "assets/gallery/ftc-hud.webp", size: "full", tag: "UI",
-      title: "Feed the Creature: HUD", caption: "Feed bar, stat rows, food packs, shop and boosts, with the cargo bar." },
     { src: "assets/gallery/ftc-harbor.webp", tag: "Scripting",
       title: "Feed the Creature: harbor", caption: "Boats, crate deliveries, shops and NPC workers I scripted on the harbor." },
     { src: "assets/gallery/ftc-training-island.webp", tag: "Scripting",
       title: "Feed the Creature: training", caption: "Crane training system with level-ups and strength multipliers." },
   ],
+
+  /* ---------------------------------------------------------------------
+     5c. UI WORK — the UI section. Images live in assets/ui/.
+     size: "full" makes a full-width tile; keep the others in pairs.
+     ratio: "w / h" sets a tile's shape when the image isn't 16:9.
+     tweet: the ID of an X post with a video, shown under the images
+     (the number at the end of the post's URL). Leave "" to hide it.
+     ------------------------------------------------------------------ */
+  ui: {
+    tweet: "2123860164872908900",
+    tweetUser: "Caden__Pro",
+    shots: [
+      { src: "assets/ui/tool-shop.webp", size: "full", tag: "Shop",
+        title: "Tool shop", caption: "Item grid with rarity tags, search, sort, a restock timer and a detail panel with stats." },
+      { src: "assets/ui/pepper-shop.webp", tag: "Shop",
+        title: "Cooking shop", caption: "Item details, search, favourites, a bag and checkout, with a quest note and a shopkeeper." },
+      { src: "assets/ui/victory-hud.webp", tag: "HUD",
+        title: "Victory screen and HUD", caption: "Victory popup, objectives, backpack, hotbar and health and energy bars." },
+      { src: "assets/ui/ftc-hud.webp", size: "full", ratio: "1600 / 743", tag: "HUD",
+        title: "Feed the Creature: HUD", caption: "Feed bar, stat rows, food packs, shop and boosts, with the cargo bar. Live in the game." },
+    ],
+  },
 
   /* ---------------------------------------------------------------------
      6. MEDIA — videos and images of your work.

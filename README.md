@@ -41,7 +41,8 @@ Then open <http://localhost:4321>.
 | `services` | The two "What I do" cards: a line, a checklist and the tools you use |
 | `about` | Bio paragraphs, the three quick facts, your 3-step process |
 | `games` | Universe IDs, place IDs, your role and what you built on each |
-| `gallery` | Screenshots in the Showcase (tag them `UI` or `Scripting`) |
+| `ui` | The UI section: your UI screenshots (in `assets/ui/`) and the X post whose video plays under them |
+| `gallery` | Screenshots in the Showcase |
 | `media` | Video clips in the Showcase |
 | `api` | Refresh rate and cache. You shouldn't need to change it. |
 
@@ -172,7 +173,7 @@ If roproxy ever goes down, swap the host in `config.js` → `api.hosts`.
 
 ## Keyboard and accessibility
 
-- Every section is deep-linkable: `yoursite.com/#services`, `#games`, `#showcase`, `#media` (the clips), `#about`, `#contact`
+- Every section is deep-linkable: `yoursite.com/#services`, `#games`, `#ui`, `#showcase`, `#media` (the clips), `#about`, `#contact`
 - A skip link, a nav that highlights the section you're reading, real headings
 - Focus rings on everything, `Esc` closes the media viewer and the phone menu
 - `prefers-reduced-motion` disables all animation

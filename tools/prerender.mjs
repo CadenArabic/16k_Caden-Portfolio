@@ -220,6 +220,8 @@ region("services", R.services(C.services));
 region("process", R.process(C.about.process));
 region("media", R.media(C.media));
 region("gallery", R.gallery(C.gallery));
+region("ui", R.uiShots(C.ui));
+region("tweet", R.tweet(C.ui));
 region("pricing", R.pricing(C.pricing));
 region("channels", R.channels(R.channelItems(C.contact)));
 

@@ -127,6 +127,7 @@
     <ul class="nav__links" id="nav-links">
       <li><a href="#services" data-nav="services">Services</a></li>
       <li><a href="#games" data-nav="games">Games</a></li>
+      <li><a href="#ui" data-nav="ui">UI</a></li>
       <li><a href="#showcase" data-nav="showcase">Showcase</a></li>
       <li><a href="#about" data-nav="about">About</a></li>
       <li><a href="#contact" data-nav="contact">Contact</a></li>
@@ -686,11 +687,64 @@
     </div>
   </section>
 
+  <!-- ========== UI work ========== -->
+  <section class="section wrap" id="ui" aria-labelledby="ui-title">
+    <header class="section__head" data-reveal>
+      <h2 class="section__title" id="ui-title">UI I've designed</h2>
+      <p class="section__lede">Shops, HUDs and popups. I design them and script them, so every button already works when I hand them over.</p>
+    </header>
+    <div class="shots" id="ui-grid"><!--pre:ui-->
+      <button class="shot spot shot--full" data-ui="0" data-reveal style="--d:0" aria-label="View Tool shop">
+        <span class="shot__media"><img src="assets/ui/tool-shop.webp" alt="Tool shop" loading="lazy" width="1280" height="720"></span>
+        <span class="shot__body">
+          <span class="shot__tag">Shop</span>
+          <span class="shot__title">Tool shop</span>
+          <span class="shot__caption">Item grid with rarity tags, search, sort, a restock timer and a detail panel with stats.</span>
+        </span>
+      </button>
+      <button class="shot spot" data-ui="1" data-reveal style="--d:1" aria-label="View Cooking shop">
+        <span class="shot__media"><img src="assets/ui/pepper-shop.webp" alt="Cooking shop" loading="lazy" width="1280" height="720"></span>
+        <span class="shot__body">
+          <span class="shot__tag">Shop</span>
+          <span class="shot__title">Cooking shop</span>
+          <span class="shot__caption">Item details, search, favourites, a bag and checkout, with a quest note and a shopkeeper.</span>
+        </span>
+      </button>
+      <button class="shot spot" data-ui="2" data-reveal style="--d:2" aria-label="View Victory screen and HUD">
+        <span class="shot__media"><img src="assets/ui/victory-hud.webp" alt="Victory screen and HUD" loading="lazy" width="1280" height="720"></span>
+        <span class="shot__body">
+          <span class="shot__tag">HUD</span>
+          <span class="shot__title">Victory screen and HUD</span>
+          <span class="shot__caption">Victory popup, objectives, backpack, hotbar and health and energy bars.</span>
+        </span>
+      </button>
+      <button class="shot spot shot--full" data-ui="3" data-reveal style="--d:0" aria-label="View Feed the Creature: HUD">
+        <span class="shot__media" style="aspect-ratio:1600 / 743"><img src="assets/ui/ftc-hud.webp" alt="Feed the Creature: HUD" loading="lazy" width="1280" height="720"></span>
+        <span class="shot__body">
+          <span class="shot__tag">HUD</span>
+          <span class="shot__title">Feed the Creature: HUD</span>
+          <span class="shot__caption">Feed bar, stat rows, food packs, shop and boosts, with the cargo bar. Live in the game.</span>
+        </span>
+      </button>
+          <!--/pre:ui--></div>
+    <div class="ui-video" id="ui-video" data-reveal>
+      <div class="ui-video__copy">
+        <h3 class="ui-video__title">See it move</h3>
+        <p class="ui-video__text">Tweens, hovers and transitions are half of good UI. Here's one of my interfaces in motion.</p>
+      </div>
+      <div class="ui-video__embed" id="ui-tweet"><!--pre:tweet-->
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-align="center" data-conversation="none">
+        <a class="tweet__link" href="https://x.com/Caden__Pro/status/2123860164872908900" target="_blank" rel="noopener noreferrer"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg><span>Watch the UI clip on X</span></a>
+      </blockquote>
+          <!--/pre:tweet--></div>
+    </div>
+  </section>
+
   <!-- ========== Showcase: clips + screenshots ========== -->
   <section class="section wrap" id="showcase" aria-labelledby="showcase-title">
     <header class="section__head" data-reveal>
-      <h2 class="section__title" id="showcase-title">Systems and UI in action</h2>
-      <p class="section__lede">Clips and screenshots straight from Studio: interfaces I designed and the systems behind them.</p>
+      <h2 class="section__title" id="showcase-title">Systems in action</h2>
+      <p class="section__lede">Clips and screenshots straight from Studio: the systems I scripted, running in real games.</p>
     </header>
     <h3 class="sub-title" id="media" data-reveal>Clips</h3>
     <div class="clips" id="media-grid"><!--pre:media-->
@@ -707,15 +761,7 @@
           <!--/pre:media--></div>
     <h3 class="sub-title" data-reveal>Screenshots</h3>
     <div class="shots" id="gallery-grid"><!--pre:gallery-->
-      <button class="shot spot shot--full" data-gallery="0" data-reveal style="--d:0" aria-label="View Feed the Creature: HUD">
-        <span class="shot__media"><img src="assets/gallery/ftc-hud.webp" alt="Feed the Creature: HUD" loading="lazy" width="1280" height="720"></span>
-        <span class="shot__body">
-          <span class="shot__tag">UI</span>
-          <span class="shot__title">Feed the Creature: HUD</span>
-          <span class="shot__caption">Feed bar, stat rows, food packs, shop and boosts, with the cargo bar.</span>
-        </span>
-      </button>
-      <button class="shot spot" data-gallery="1" data-reveal style="--d:1" aria-label="View Feed the Creature: harbor">
+      <button class="shot spot" data-gallery="0" data-reveal style="--d:0" aria-label="View Feed the Creature: harbor">
         <span class="shot__media"><img src="assets/gallery/ftc-harbor.webp" alt="Feed the Creature: harbor" loading="lazy" width="1280" height="720"></span>
         <span class="shot__body">
           <span class="shot__tag">Scripting</span>
@@ -723,7 +769,7 @@
           <span class="shot__caption">Boats, crate deliveries, shops and NPC workers I scripted on the harbor.</span>
         </span>
       </button>
-      <button class="shot spot" data-gallery="2" data-reveal style="--d:2" aria-label="View Feed the Creature: training">
+      <button class="shot spot" data-gallery="1" data-reveal style="--d:1" aria-label="View Feed the Creature: training">
         <span class="shot__media"><img src="assets/gallery/ftc-training-island.webp" alt="Feed the Creature: training" loading="lazy" width="1280" height="720"></span>
         <span class="shot__body">
           <span class="shot__tag">Scripting</span>

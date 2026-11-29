@@ -390,6 +390,30 @@ ul, ol { list-style: none; padding: 0; }
 }
 .sub-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 .clips + .sub-title { margin-top: 40px; }
+
+/* ---------- 10c. UI work: video under the screens ------------------------ */
+.ui-video {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px 48px; align-items: center;
+  margin-top: 14px; padding: 32px; border-radius: var(--r); border: 1px solid var(--border);
+  background: linear-gradient(160deg, rgb(94 243 154 / .07), var(--surface) 50%);
+}
+.ui-video[hidden] { display: none; }
+.ui-video__title { font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.025em; }
+.ui-video__text { color: var(--text-2); font-size: 16px; line-height: 1.55; margin-top: 10px; max-width: 38ch; }
+.ui-video__embed { display: flex; justify-content: center; min-width: 0; }
+.ui-video__embed .twitter-tweet { margin: 0 !important; width: 100%; max-width: 550px; }
+.ui-video__embed .twitter-tweet-rendered { margin: 0 !important; }
+/* Before X's player loads (or if it's blocked): a link card to the post. */
+.ui-video__embed blockquote.twitter-tweet {
+  padding: 0; border: 0; display: flex; justify-content: center;
+}
+.tweet__link {
+  display: inline-flex; align-items: center; gap: 12px; padding: 18px 24px;
+  border-radius: var(--r); border: 1px solid var(--border-strong); background: var(--surface-2);
+  font-weight: 500; transition: border-color var(--t) var(--ease);
+}
+.tweet__link:hover { border-color: rgb(94 243 154 / .45); }
+.tweet__link svg { width: 18px; height: 18px; color: var(--accent); }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .shot {
   display: flex; flex-direction: column; text-align: left; overflow: hidden; padding: 0;
@@ -399,7 +423,6 @@ ul, ol { list-style: none; padding: 0; }
 .shot:hover { translate: 0 -4px; border-color: var(--border-strong); box-shadow: 0 24px 50px -24px rgb(0 0 0 / .9); }
 .shot--full { grid-column: 1 / -1; }
 .shot__media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-3); }
-.shot--full .shot__media { aspect-ratio: 1600 / 743; }
 .shot__media img { width: 100%; height: 100%; object-fit: cover; transition: scale .7s var(--ease); }
 .shot:hover .shot__media img { scale: 1.04; }
 .shot__body { display: flex; flex-direction: column; gap: 3px; padding: 13px 16px 16px; }
@@ -599,6 +622,7 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
   .feat--lead { grid-row: auto; }
   .feat--lead .feat__media { aspect-ratio: 16 / 9; flex: none; min-height: 0; }
   .services { grid-template-columns: 1fr; }
+  .ui-video { grid-template-columns: 1fr; padding: 24px 20px; }
   .lightbox__nav--prev { left: 12px; }
   .lightbox__nav--next { right: 12px; }
 }

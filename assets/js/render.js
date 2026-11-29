@@ -210,16 +210,30 @@
   const media = (items) => (items || []).map(mediaTile).join("");
 
   /* Builds & models: a bento of screenshots, caption under each image. */
-  const shot = (s, i) => `
-      <button class="shot spot${s.size ? " shot--" + esc(s.size) : ""}${s.right ? " shot--right" : ""}" data-gallery="${i}" data-reveal style="--d:${i % 3}" aria-label="View ${esc(s.title)}">
-        <span class="shot__media"><img src="${esc(s.src)}" alt="${esc(s.title)}" loading="lazy" width="1280" height="720"></span>
+  const shot = (s, i, key) => `
+      <button class="shot spot${s.size ? " shot--" + esc(s.size) : ""}${s.right ? " shot--right" : ""}" data-${key || "gallery"}="${i}" data-reveal style="--d:${i % 3}" aria-label="View ${esc(s.title)}">
+        <span class="shot__media"${s.ratio ? ` style="aspect-ratio:${esc(s.ratio)}"` : ""}><img src="${esc(s.src)}" alt="${esc(s.title)}" loading="lazy" width="1280" height="720"></span>
         <span class="shot__body">
           <span class="shot__tag">${esc(s.tag || "")}</span>
           <span class="shot__title">${esc(s.title)}</span>
           ${s.caption ? `<span class="shot__caption">${esc(s.caption)}</span>` : ""}
         </span>
       </button>`;
-  const gallery = (items) => (items || []).map(shot).join("");
+  const gallery = (items) => (items || []).map((s, i) => shot(s, i, "gallery")).join("");
+
+  /* UI work: the same tiles, opened in their own lightbox set. */
+  const uiShots = (ui) => ((ui && ui.shots) || []).map((s, i) => shot(s, i, "ui")).join("");
+
+  /* An X post with a video. app.js swaps it for X's player when the section
+     comes into view; without that it stays a plain link to the post. */
+  const tweet = (ui) => {
+    if (!ui || !ui.tweet) return "";
+    const url = `https://x.com/${encodeURIComponent(ui.tweetUser || "i")}/status/${encodeURIComponent(ui.tweet)}`;
+    return `
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-align="center" data-conversation="none">
+        <a class="tweet__link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon("ic-play")}<span>Watch the UI clip on X</span></a>
+      </blockquote>`;
+  };
 
   /* ---- Contact --------------------------------------------------------- */
 
@@ -278,6 +292,6 @@
   root.Render = {
     esc, icon, compact, full, short, plus, fill, emphasise, tokens,
     bio, facts, services, process, gameRows, sortRows, featuredCard, gameCard, swapCard, loopItem, bars,
-    media, gallery, channelItems, channels, pricing,
+    media, gallery, uiShots, tweet, channelItems, channels, pricing,
   };
 })(typeof window !== "undefined" ? window : globalThis);

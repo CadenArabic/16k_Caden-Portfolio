@@ -52,6 +52,9 @@
     $("#about-process").innerHTML = R.process(C.about.process);
     $("#media-grid").innerHTML = R.media(C.media);
     $("#gallery-grid").innerHTML = R.gallery(C.gallery);
+    $("#ui-grid").innerHTML = R.uiShots(C.ui);
+    $("#ui-tweet").innerHTML = R.tweet(C.ui);
+    $("#ui-video").hidden = !(C.ui && C.ui.tweet);
     $("#contact-pricing").innerHTML = R.pricing(C.pricing);
     $("#contact-channels").innerHTML = R.channels(R.channelItems(C.contact));
   }
@@ -232,7 +235,7 @@
   }
 
   /* ======================================================================
-     Lightbox for clips and the builds gallery
+     Lightbox for clips, UI work and the screenshots
      =================================================================== */
 
   let lbIndex = 0, lbLastFocus = null, lbItems = [];
@@ -278,13 +281,15 @@
 
   function initLightbox() {
     const step = (d) => { const n = lbItems.length; if (!n) return; lbIndex = (((lbIndex + d) % n) + n) % n; paintLightbox(); };
-    const shots = () => (C.gallery || []).map((g) => ({ type: "image", src: g.src, title: g.title, caption: g.caption }));
+    const asImages = (list) => (list || []).map((g) => ({ type: "image", src: g.src, title: g.title, caption: g.caption }));
     document.addEventListener("click", (e) => {
       if (!e.target.closest) return;
       const clip = e.target.closest("[data-media]");
       if (clip) { openLightbox(C.media, Number(clip.dataset.media)); return; }
       const shot = e.target.closest("[data-gallery]");
-      if (shot) openLightbox(shots(), Number(shot.dataset.gallery));
+      if (shot) { openLightbox(asImages(C.gallery), Number(shot.dataset.gallery)); return; }
+      const ui = e.target.closest("[data-ui]");
+      if (ui) openLightbox(asImages(C.ui && C.ui.shots), Number(ui.dataset.ui));
     });
     $("#lightbox-close").addEventListener("click", closeLightbox);
     $("#lightbox-prev").addEventListener("click", () => step(-1));
@@ -324,6 +329,30 @@
   }
 
   /* ======================================================================
+     UI section: load X's embed only when the video is about to be seen
+     =================================================================== */
+
+  function initTweet() {
+    const box = $("#ui-tweet");
+    if (!box || !box.querySelector(".twitter-tweet")) return;
+    const load = () => {
+      if (window.twttr && window.twttr.widgets) { window.twttr.widgets.load(box); return; }
+      const s = document.createElement("script");
+      s.src = "https://platform.twitter.com/widgets.js";
+      s.async = true;
+      s.charset = "utf-8";
+      document.body.appendChild(s);
+    };
+    if (!("IntersectionObserver" in window)) { load(); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      load();
+    }, { rootMargin: "600px 0px" });
+    io.observe(box);
+  }
+
+  /* ======================================================================
      Boot
      =================================================================== */
 
@@ -341,6 +370,7 @@
     initCopy();
     initLightbox();
     initImgFallback();
+    initTweet();
 
     FX.aurora($("#aurora"));
     FX.blurText($("#headline"));
