@@ -65,11 +65,24 @@
 
   const bio = (paras, vars) => paras.map((p) => `<p>${esc(fill(p, vars))}</p>`).join("");
 
-  const skills = (groups) => groups.map((g, i) => `
-      <div class="skills__group" data-reveal style="--d:${i}">
-        <h3 class="skills__label">${esc(g.label)}</h3>
-        <ul class="chips">${g.items.map((it) => `<li class="chip">${esc(it)}</li>`).join("")}</ul>
+  const facts = (items, vars) => (items || []).map((f, i) => `
+      <div class="fact">
+        <dt class="fact__label">${esc(fill(f.label, vars))}</dt>
+        <dd class="fact__val num">${esc(fill(f.value, vars))}</dd>
       </div>`).join("");
+
+  /* ---- What I do: one card per service --------------------------------- */
+
+  const services = (items) => (items || []).map((s, i) => `
+      <article class="service spot" data-reveal style="--d:${i}">
+        <div class="service__head">
+          <span class="service__icon">${icon(s.icon || "ic-code")}</span>
+          <h3 class="service__title">${esc(s.title)}</h3>
+        </div>
+        <p class="service__text">${esc(s.text)}</p>
+        <ul class="service__list">${(s.items || []).map((it) => `<li>${icon("ic-check")}<span>${esc(it)}</span></li>`).join("")}</ul>
+        ${s.tools && s.tools.length ? `<ul class="chips service__tools" aria-label="Tools">${s.tools.map((t) => `<li class="chip">${esc(t)}</li>`).join("")}</ul>` : ""}
+      </article>`).join("");
 
   const process = (steps) => steps.map((s, i) => `
       <li class="timeline__step" data-reveal style="--d:${i + 1}">
@@ -255,7 +268,7 @@
 
   root.Render = {
     esc, icon, compact, full, short, plus, fill, emphasise, tokens,
-    bio, skills, process, gameRows, sortRows, featuredCard, gameCard, swapCard, loopItem, bars,
+    bio, facts, services, process, gameRows, sortRows, featuredCard, gameCard, swapCard, loopItem, bars,
     media, gallery, channelItems, channels, pricing,
   };
 })(typeof window !== "undefined" ? window : globalThis);

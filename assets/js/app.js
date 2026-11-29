@@ -46,7 +46,8 @@
 
   function renderStatic() {
     $("#about-bio").innerHTML = R.bio(C.about.bio, vars());
-    $("#about-skills").innerHTML = R.skills(C.about.skills);
+    $("#about-facts").innerHTML = R.facts(C.about.facts, vars());
+    $("#services-grid").innerHTML = R.services(C.services);
     $("#about-process").innerHTML = R.process(C.about.process);
     $("#media-grid").innerHTML = R.media(C.media);
     $("#gallery-grid").innerHTML = R.gallery(C.gallery);
@@ -118,6 +119,7 @@
     setPill(result.status);
     renderIdentity();
     $("#about-bio").innerHTML = R.bio(C.about.bio, vars());
+    $("#about-facts").innerHTML = R.facts(C.about.facts, vars());
     renderGames(false);
     if (statsSeen) paintNumbers(true);
     lastUpdate = Date.now();

@@ -1,7 +1,8 @@
-# 16k_Caden: Fullstack Roblox Developer portfolio
+# 16k_Caden: Roblox Scripter & UI Designer portfolio
 
-A one-page scrolling portfolio: hero, live numbers, every game, About, clips and
-Contact. Visit and CCU numbers are pulled live from Roblox.
+A one-page scrolling portfolio focused on two services, scripting and UI: hero,
+live numbers, What I do, every game, a showcase of clips and screenshots, About
+and Contact. Visit and CCU numbers are pulled live from Roblox.
 
 The motion is plain-JavaScript ports of [React Bits](https://reactbits.dev)
 effects (MIT + Commons Clause), in `assets/js/effects.js`: the Aurora shader
@@ -30,16 +31,18 @@ Then open <http://localhost:4321>.
 
 ## Everything you edit is in one file
 
-`assets/js/config.js`. Nothing else needs touching. It has seven sections:
+`assets/js/config.js`. Nothing else needs touching. Its sections:
 
 | Section | What it controls |
 |---|---|
 | `identity` | Your name, role, headline, meta description, availability, years of experience |
 | `contact` | Discord, X, Talent Hub, Roblox profile, optional email — feeds every CTA on the site |
-| `pricing` | The monthly price cards on the Contact tab |
-| `about` | Bio paragraphs, skill groups, your 3-step process |
+| `pricing` | The monthly price cards (Scripting, UI, Scripting + UI) |
+| `services` | The two "What I do" cards: a line, a checklist and the tools you use |
+| `about` | Bio paragraphs, the three quick facts, your 3-step process |
 | `games` | Universe IDs, place IDs, your role and what you built on each |
-| `media` | Your videos and screenshots |
+| `gallery` | Screenshots in the Showcase (tag them `UI` or `Scripting`) |
+| `media` | Video clips in the Showcase |
 | `api` | Refresh rate and cache. You shouldn't need to change it. |
 
 **After every edit, run the prerender** (next section) so the page source matches.
@@ -49,7 +52,7 @@ Then open <http://localhost:4321>.
 Whatever you wrap in `*asterisks*` turns green:
 
 ```js
-headline: "One developer for your *whole Roblox game.*",
+headline: "Luau systems and *UI players love.*",
 ```
 
 `{games}`, `{visits}` and `{years}` in the headline, subline, description or bio
@@ -71,6 +74,10 @@ in Node, pulls the current numbers from Roblox, and writes the finished markup
 between the `<!--pre:name-->` markers in `index.html`. It also saves those
 numbers to `assets/js/snapshot.js`, which the site shows instantly on a first
 visit and falls back to if Roblox can't be reached. Commit both files.
+
+If Roblox can't be reached from your machine, the script rebuilds the page from
+the last saved snapshot instead of failing (force that with `--offline`). The
+numbers and thumbnails stay as they were; everything you edited still updates.
 
 ---
 
@@ -159,7 +166,7 @@ If roproxy ever goes down, swap the host in `config.js` → `api.hosts`.
 
 ## Keyboard and accessibility
 
-- Every section is deep-linkable: `yoursite.com/#games`, `#about`, `#media`, `#contact`
+- Every section is deep-linkable: `yoursite.com/#services`, `#games`, `#showcase`, `#media` (the clips), `#about`, `#contact`
 - A skip link, a nav that highlights the section you're reading, real headings
 - Focus rings on everything, `Esc` closes the media viewer and the phone menu
 - `prefers-reduced-motion` disables all animation
@@ -182,7 +189,7 @@ grid two.
 index.html                 markup + inline SVG icon sprite (+ prerendered content)
 assets/css/styles.css      design tokens, layout, animation
 assets/js/config.js        ← the only file you edit
-assets/js/render.js        markup for bio, skills, games, pricing, contact (browser + Node)
+assets/js/render.js        markup for services, bio, games, showcase, pricing, contact (browser + Node)
 assets/js/snapshot.js      last numbers saved by the prerender
 assets/js/roblox.js        live stats fetching, caching, fallbacks
 assets/js/effects.js       React Bits effect ports (aurora, blur text, card swap, ...)

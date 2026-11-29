@@ -10,6 +10,8 @@
    falls back to if Roblox can't be reached.
 
    Run it after editing config.js:   node tools/prerender.mjs
+   No network to Roblox? It falls back to the saved snapshot (or force that
+   with --offline), so the content still updates.
    ========================================================================= */
 
 import fs from "node:fs/promises";
@@ -79,8 +81,27 @@ async function fetchGames(ids) {
   return out.sort((a, b) => order.get(a.universeId) - order.get(b.universeId));
 }
 
+/* If Roblox can't be reached (or you pass --offline), rebuild from the numbers
+   saved by the last successful run instead of failing. */
+async function loadSnapshot() {
+  const sctx = vm.createContext({});
+  sctx.window = sctx;
+  vm.runInContext(await fs.readFile(file("assets/js/snapshot.js"), "utf8"), sctx);
+  return sctx.SNAPSHOT;
+}
+
 const ids = C.games.map((g) => g.universeId);
-const games = await fetchGames(ids);
+let offline = process.argv.includes("--offline");
+let games;
+if (!offline) {
+  try { games = await fetchGames(ids); }
+  catch (err) { console.warn("Roblox unreachable (" + err.message + "), using the saved snapshot."); offline = true; }
+}
+if (offline) {
+  const snap = await loadSnapshot();
+  const byId = new Map((snap.games || []).map((g) => [g.universeId, g]));
+  games = ids.map((id) => byId.get(id)).filter(Boolean).map((g) => ({ ...g, thumb: null }));
+}
 const missing = ids.filter((id) => !games.some((g) => g.universeId === id));
 if (missing.length) {
   const noFallback = missing.filter((id) => !C.games.find((g) => g.universeId === id).fallback);
@@ -118,7 +139,7 @@ for (const g of games) {
   const remote = g.thumb || (C.games.find((c) => c.universeId === g.universeId) || {}).thumb;
   const ext = remote && /\/Webp\//i.test(remote) ? "webp" : "png";
   const name = `${g.universeId}.${ext}`;
-  const bytes = remote && /^https?:/.test(remote) ? await getBytes(remote) : null;
+  const bytes = !offline && remote && /^https?:/.test(remote) ? await getBytes(remote) : null;
   if (bytes) {
     for (const old of existing) if (old.startsWith(g.universeId + ".") && old !== name) await fs.rm(path.join(thumbDir, old));
     await fs.writeFile(path.join(thumbDir, name), bytes);
@@ -130,7 +151,7 @@ for (const g of games) {
   }
 }
 const wanted = new Set(C.games.map((g) => String(g.universeId)));
-for (const f of existing) if (!wanted.has(f.split(".")[0])) await fs.rm(path.join(thumbDir, f));
+if (!offline) for (const f of existing) if (!wanted.has(f.split(".")[0])) await fs.rm(path.join(thumbDir, f));
 games.forEach((g) => { if (thumbs[g.universeId]) g.thumb = thumbs[g.universeId]; });
 ctx.SNAPSHOT = { thumbs };
 
@@ -139,7 +160,7 @@ const totals = games.reduce((t, g) => ({
   favorites: t.favorites + g.favorites, count: t.count + 1,
 }), { visits: 0, playing: 0, favorites: 0, count: 0 });
 
-await fs.writeFile(file("assets/js/snapshot.js"),
+if (!offline) await fs.writeFile(file("assets/js/snapshot.js"),
   "/* Written by tools/prerender.mjs. Last known numbers, painted before the live fetch. */\n" +
   `window.SNAPSHOT = ${JSON.stringify({ at: new Date().toISOString(), thumbs, games }, null, 1)};\n`);
 
@@ -193,7 +214,8 @@ region("loop", rows.filter((g) => g.thumb).map(R.loopItem).join(""));
 region("featured", rows.slice(0, 5).map(R.featuredCard).join(""));
 region("games", rows.slice(5).map(R.gameCard).join(""));
 region("bio", R.bio(C.about.bio, vars));
-region("skills", R.skills(C.about.skills));
+region("facts", R.facts(C.about.facts, vars));
+region("services", R.services(C.services));
 region("process", R.process(C.about.process));
 region("media", R.media(C.media));
 region("gallery", R.gallery(C.gallery));
@@ -202,5 +224,5 @@ region("channels", R.channels(R.channelItems(C.contact)));
 
 await fs.writeFile(file("index.html"), html);
 
-console.log(`Prerendered ${games.length} games: ${R.full(totals.visits)} visits, ` +
+console.log(`Prerendered ${games.length} games${offline ? " from the snapshot" : ""}: ${R.full(totals.visits)} visits, ` +
   `${totals.playing} playing, ${R.full(totals.favorites)} favourites.`);

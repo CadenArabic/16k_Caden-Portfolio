@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>16k_Caden | Fullstack Roblox Developer</title>
-<meta name="description" content="Fullstack Roblox developer for hire: scripting, building, 3D modeling and UI. 40 games with 22M+ visits. From $500 a month.">
+<title>16k_Caden | Roblox Scripter &amp; UI Designer</title>
+<meta name="description" content="Roblox scripter and UI designer for hire: Luau systems, data saving, shops, HUDs and menus. 40 games with 22M+ visits. From $500 a month.">
 <meta name="theme-color" content="#080B10">
 <link rel="canonical" href="https://16k-caden.vercel.app/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://16k-caden.vercel.app/">
-<meta property="og:title" content="16k_Caden | Fullstack Roblox Developer">
-<meta property="og:description" content="Fullstack Roblox developer for hire: scripting, building, 3D modeling and UI. 40 games with 22M+ visits. From $500 a month.">
+<meta property="og:title" content="16k_Caden | Roblox Scripter &amp; UI Designer">
+<meta property="og:description" content="Roblox scripter and UI designer for hire: Luau systems, data saving, shops, HUDs and menus. 40 games with 22M+ visits. From $500 a month.">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23080B10'/><path d='M11 10l-4 6 4 6M21 10l4 6-4 6' stroke='%235EF39A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
 
@@ -102,6 +102,12 @@
   <symbol id="ic-envelope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>
   </symbol>
+  <symbol id="ic-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/>
+  </symbol>
+  <symbol id="ic-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/>
+  </symbol>
   <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
     <path d="M4 7h16M4 12h16M4 17h16"/>
   </symbol>
@@ -119,10 +125,10 @@
       <span data-bind="name">16k_Caden</span>
     </a>
     <ul class="nav__links" id="nav-links">
+      <li><a href="#services" data-nav="services">Services</a></li>
       <li><a href="#games" data-nav="games">Games</a></li>
-      <li><a href="#builds" data-nav="builds">Showcase</a></li>
+      <li><a href="#showcase" data-nav="showcase">Showcase</a></li>
       <li><a href="#about" data-nav="about">About</a></li>
-      <li><a href="#media" data-nav="media">Media</a></li>
       <li><a href="#contact" data-nav="contact">Contact</a></li>
     </ul>
     <a class="btn btn--primary btn--sm nav__cta" href="#contact" data-magnet data-spark>Hire me</a>
@@ -147,15 +153,19 @@
           <span class="status__dot" aria-hidden="true"></span>
           <span class="shiny" data-bind="availability">Open for work</span>
         </p>
-        <h1 class="hero__title" data-bind="headline" id="headline">One developer for your <em>whole Roblox game.</em></h1>
-        <p class="hero__sub" data-bind="subline">I script, build, model and design UI. My 40 games have 22M+ visits.</p>
+        <h1 class="hero__title" data-bind="headline" id="headline">Luau systems and <em>UI players love.</em></h1>
+        <p class="hero__sub" data-bind="subline">I write the game logic and design the interfaces. My 40 games have 22M+ visits.</p>
+        <ul class="hero__tags" aria-label="What I do">
+          <li><svg aria-hidden="true"><use href="#ic-code"/></svg>Scripting</li>
+          <li><svg aria-hidden="true"><use href="#ic-layout"/></svg>UI design</li>
+        </ul>
         <div class="hero__ctas">
           <a class="btn btn--primary" href="#contact" data-magnet data-spark>
             <svg aria-hidden="true"><use href="#ic-discord"/></svg>
             Hire me
           </a>
-          <a class="btn btn--ghost" href="#games">
-            See my games
+          <a class="btn btn--ghost" href="#showcase">
+            See my work
             <svg aria-hidden="true"><use href="#ic-arrow-right"/></svg>
           </a>
         </div>
@@ -391,6 +401,34 @@
     </div>
   </section>
 
+  <!-- ========== What I do ========== -->
+  <section class="section wrap" id="services" aria-labelledby="services-title">
+    <header class="section__head" data-reveal>
+      <h2 class="section__title" id="services-title">Scripting and UI, nothing else</h2>
+      <p class="section__lede">I focus on two jobs and do them well: the code that runs your game and the screens players use to play it.</p>
+    </header>
+    <div class="services" id="services-grid"><!--pre:services-->
+      <article class="service spot" data-reveal style="--d:0">
+        <div class="service__head">
+          <span class="service__icon"><svg class="" aria-hidden="true"><use href="#ic-code"/></svg></span>
+          <h3 class="service__title">Scripting</h3>
+        </div>
+        <p class="service__text">Server-authoritative Luau that holds up with a full server and doesn&#39;t lose anyone&#39;s data.</p>
+        <ul class="service__list"><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Core loops: combat, vehicles, physics and racing</span></li><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Progression: upgrades, rebirths, pets and hatching</span></li><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Economy: currencies, shops, gamepasses and dev products</span></li><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Saving with ProfileStore and DataStores, plus offline income</span></li><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Guard and NPC AI, turn-based games and matchmaking</span></li><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Server-side checks that keep exploiters out</span></li></ul>
+        <ul class="chips service__tools" aria-label="Tools"><li class="chip">Luau</li><li class="chip">Knit</li><li class="chip">ProfileStore</li><li class="chip">DataStores</li><li class="chip">Rojo + Git</li></ul>
+      </article>
+      <article class="service spot" data-reveal style="--d:1">
+        <div class="service__head">
+          <span class="service__icon"><svg class="" aria-hidden="true"><use href="#ic-layout"/></svg></span>
+          <h3 class="service__title">UI</h3>
+        </div>
+        <p class="service__text">Interfaces that read in a glance on a phone and feel good to tap, built and scripted by the same person.</p>
+        <ul class="service__list"><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>HUDs: currency, stat bars, timers and boosts</span></li><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Shops, inventories, codes and gamepass prompts</span></li><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Menus, settings, popups and notifications</span></li><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Tweened opening animations, like lucky blocks and crates</span></li><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Layouts that scale from phone to PC</span></li><li><svg class="" aria-hidden="true"><use href="#ic-check"/></svg><span>Wired straight to the game code, no hand-off</span></li></ul>
+        <ul class="chips service__tools" aria-label="Tools"><li class="chip">Roblox UI</li><li class="chip">TweenService</li><li class="chip">Mobile-first layouts</li></ul>
+      </article>
+          <!--/pre:services--></div>
+  </section>
+
   <!-- ========== Games ========== -->
   <section class="section wrap" id="games" aria-labelledby="games-title">
     <header class="section__head" data-reveal>
@@ -402,14 +440,14 @@
         <span class="feat__media"><img src="assets/thumbs/10770035099.webp" alt="Chop a Lucky Nest" fetchpriority="high" width="768" height="432" data-thumb="10770035099"><span class="badge badge--live" data-ccu="10770035099">120 playing</span></span>
         <span class="feat__body">
           <span class="feat__name">Chop a Lucky Nest</span>
-          <span class="feat__meta"><span>Developer</span><span class="num" data-visits="10770035099">64K visits</span></span>
-          <span class="feat__does">Whole game: tree chopping, egg catching, guard chases and hatching.</span>
+          <span class="feat__meta"><span>Scripting &amp; UI</span><span class="num" data-visits="10770035099">64K visits</span></span>
+          <span class="feat__does">All scripting and UI: tree chopping, egg catching, guard chases and hatching.</span>
         </span></a><a class="feat spot" href="https://www.roblox.com/games/97827991493021" target="_blank" rel="noopener noreferrer" data-reveal style="--d:1">
         <span class="feat__media"><img src="assets/thumbs/10768217698.webp" alt="Feed the Creature" loading="lazy" width="768" height="432" data-thumb="10768217698"><span class="badge badge--live" data-ccu="10768217698">30 playing</span></span>
         <span class="feat__body">
           <span class="feat__name">Feed the Creature</span>
-          <span class="feat__meta"><span>Developer</span><span class="num" data-visits="10768217698">40K visits</span></span>
-          <span class="feat__does">Whole game: boats, crate deliveries, training and creature feeding.</span>
+          <span class="feat__meta"><span>Scripting &amp; UI</span><span class="num" data-visits="10768217698">40K visits</span></span>
+          <span class="feat__does">All scripting and UI: boats, crate deliveries, training and creature feeding.</span>
         </span></a><a class="feat spot" href="https://www.roblox.com/games/78758085598611" target="_blank" rel="noopener noreferrer" data-reveal style="--d:2">
         <span class="feat__media"><img src="assets/thumbs/9160234761.webp" alt="Dangerous RV Driving" loading="lazy" width="768" height="432" data-thumb="9160234761"><span class="badge badge--live" data-ccu="9160234761">10 playing</span></span>
         <span class="feat__body">
@@ -609,8 +647,8 @@
         <span class="game__media"><img src="assets/thumbs/10766457988.webp" alt="Sail to Steal Eggs" loading="lazy" width="768" height="432" data-thumb="10766457988"><span class="badge" data-ccu="10766457988">0 playing</span></span>
         <span class="game__body">
           <span class="game__name" title="Sail to Steal Eggs">Sail to Steal Eggs</span>
-          <span class="game__does">Boats to 7 islands, egg hooking, jetski guards and hatching.</span>
-          <span class="game__meta"><span>Developer</span><span class="num" data-visits="10766457988">11K visits</span></span>
+          <span class="game__does">All scripting and UI: boats to 7 islands, egg hooking, jetski guards and hatching.</span>
+          <span class="game__meta"><span>Scripting &amp; UI</span><span class="num" data-visits="10766457988">11K visits</span></span>
         </span></a><a class="game spot" href="https://www.roblox.com/games/140049315593804" target="_blank" rel="noopener noreferrer" style="--d:2">
         <span class="game__media"><img src="assets/thumbs/8770927660.webp" alt="Feed Your Pets" loading="lazy" width="768" height="432" data-thumb="8770927660"><span class="badge" data-ccu="8770927660">0 playing</span></span>
         <span class="game__body">
@@ -648,51 +686,49 @@
     </div>
   </section>
 
-  <!-- ========== Builds & models ========== -->
-  <section class="section wrap" id="builds" aria-labelledby="builds-title">
+  <!-- ========== Showcase: clips + screenshots ========== -->
+  <section class="section wrap" id="showcase" aria-labelledby="showcase-title">
     <header class="section__head" data-reveal>
-      <h2 class="section__title" id="builds-title">Models, gameplay and UI</h2>
-      <p class="section__lede">Straight from Studio: creatures I modeled in Blender, systems I scripted and the UI players see.</p>
+      <h2 class="section__title" id="showcase-title">Systems and UI in action</h2>
+      <p class="section__lede">Clips and screenshots straight from Studio: interfaces I designed and the systems behind them.</p>
     </header>
+    <h3 class="sub-title" id="media" data-reveal>Clips</h3>
+    <div class="clips" id="media-grid"><!--pre:media-->
+      <button class="clip spot" data-media="0" data-reveal style="--d:0" aria-label="Play Block countdown timer">
+        <span class="clip__media"><video src="assets/media/clip-01.mp4#t=0.5" preload="metadata" muted playsinline aria-hidden="true"></video><span class="clip__play"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span></span>
+        <span class="clip__title">Block countdown timer</span>
+        
+      </button>
+      <button class="clip spot" data-media="1" data-reveal style="--d:1" aria-label="Play Lucky block opening animation">
+        <span class="clip__media"><video src="assets/media/clip-02.mp4#t=0.5" preload="metadata" muted playsinline aria-hidden="true"></video><span class="clip__play"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span></span>
+        <span class="clip__title">Lucky block opening animation</span>
+        
+      </button>
+          <!--/pre:media--></div>
+    <h3 class="sub-title" data-reveal>Screenshots</h3>
     <div class="shots" id="gallery-grid"><!--pre:gallery-->
-      <button class="shot spot" data-gallery="0" data-reveal style="--d:0" aria-label="View Megalodon V3">
-        <span class="shot__media"><img src="assets/gallery/megalodon-v3.webp" alt="Megalodon V3" loading="lazy" width="1280" height="720"></span>
-        <span class="shot__body">
-          <span class="shot__tag">Modeling</span>
-          <span class="shot__title">Megalodon V3</span>
-          <span class="shot__caption">Remade in Blender on the original rig, so every in-game animation still works.</span>
-        </span>
-      </button>
-      <button class="shot spot" data-gallery="1" data-reveal style="--d:1" aria-label="View Eel V3">
-        <span class="shot__media"><img src="assets/gallery/eel-v3.webp" alt="Eel V3" loading="lazy" width="1280" height="720"></span>
-        <span class="shot__body">
-          <span class="shot__tag">Modeling</span>
-          <span class="shot__title">Eel V3</span>
-          <span class="shot__caption">Voxel eel with glowing markings, rigged and animated for Feed the Creature.</span>
-        </span>
-      </button>
-      <button class="shot spot" data-gallery="2" data-reveal style="--d:2" aria-label="View Feed the Creature: harbor">
-        <span class="shot__media"><img src="assets/gallery/ftc-harbor.webp" alt="Feed the Creature: harbor" loading="lazy" width="1280" height="720"></span>
-        <span class="shot__body">
-          <span class="shot__tag">Gameplay</span>
-          <span class="shot__title">Feed the Creature: harbor</span>
-          <span class="shot__caption">Boats, crate piles, shops and NPC workers I scripted on the harbor.</span>
-        </span>
-      </button>
-      <button class="shot spot" data-gallery="3" data-reveal style="--d:0" aria-label="View Feed the Creature: training">
-        <span class="shot__media"><img src="assets/gallery/ftc-training-island.webp" alt="Feed the Creature: training" loading="lazy" width="1280" height="720"></span>
-        <span class="shot__body">
-          <span class="shot__tag">Gameplay</span>
-          <span class="shot__title">Feed the Creature: training</span>
-          <span class="shot__caption">Crane training system with level-ups and strength multipliers.</span>
-        </span>
-      </button>
-      <button class="shot spot shot--full" data-gallery="4" data-reveal style="--d:1" aria-label="View Feed the Creature: HUD">
+      <button class="shot spot shot--full" data-gallery="0" data-reveal style="--d:0" aria-label="View Feed the Creature: HUD">
         <span class="shot__media"><img src="assets/gallery/ftc-hud.webp" alt="Feed the Creature: HUD" loading="lazy" width="1280" height="720"></span>
         <span class="shot__body">
           <span class="shot__tag">UI</span>
           <span class="shot__title">Feed the Creature: HUD</span>
           <span class="shot__caption">Feed bar, stat rows, food packs, shop and boosts, with the cargo bar.</span>
+        </span>
+      </button>
+      <button class="shot spot" data-gallery="1" data-reveal style="--d:1" aria-label="View Feed the Creature: harbor">
+        <span class="shot__media"><img src="assets/gallery/ftc-harbor.webp" alt="Feed the Creature: harbor" loading="lazy" width="1280" height="720"></span>
+        <span class="shot__body">
+          <span class="shot__tag">Scripting</span>
+          <span class="shot__title">Feed the Creature: harbor</span>
+          <span class="shot__caption">Boats, crate deliveries, shops and NPC workers I scripted on the harbor.</span>
+        </span>
+      </button>
+      <button class="shot spot" data-gallery="2" data-reveal style="--d:2" aria-label="View Feed the Creature: training">
+        <span class="shot__media"><img src="assets/gallery/ftc-training-island.webp" alt="Feed the Creature: training" loading="lazy" width="1280" height="720"></span>
+        <span class="shot__body">
+          <span class="shot__tag">Scripting</span>
+          <span class="shot__title">Feed the Creature: training</span>
+          <span class="shot__caption">Crane training system with level-ups and strength multipliers.</span>
         </span>
       </button>
           <!--/pre:gallery--></div>
@@ -702,23 +738,23 @@
   <section class="section wrap about" id="about" aria-labelledby="about-title">
     <div class="about__intro" data-reveal>
       <h2 class="section__title" id="about-title">About me</h2>
-      <div class="about__bio" id="about-bio"><!--pre:bio--><p>I&#39;m Caden, a fullstack Roblox developer. I&#39;ve been making Roblox games for 4+ years, and the 40 on this site have 22M+ visits between them: simulators, tycoons, obbies, horror, escape and steal-a games.</p><p>Studios hire me because I cover the whole game: Luau systems, maps and lobbies, Blender models and rigs, and the UI players tap on. One person, one Discord chat, no hand-offs.</p>
+      <div class="about__bio" id="about-bio"><!--pre:bio--><p>I&#39;m Caden, a Roblox scripter and UI designer. I&#39;ve been making Roblox games for 4+ years, and the 40 on this site have 22M+ visits between them: simulators, tycoons, obbies, horror, escape and steal-a games.</p><p>I do two things: the Luau that runs the game and the UI players use to play it. Because the same person writes both, buttons, shops and HUDs are hooked up to real data from day one, with nothing lost between a designer and a scripter.</p>
           <!--/pre:bio--></div>
     </div>
-    <div class="skills" id="about-skills"><!--pre:skills-->
-      <div class="skills__group" data-reveal style="--d:0">
-        <h3 class="skills__label">Scripting</h3>
-        <ul class="chips"><li class="chip">Luau</li><li class="chip">Knit</li><li class="chip">ProfileStore &amp; DataStores</li><li class="chip">Shops &amp; gamepasses</li><li class="chip">Anti-exploit</li><li class="chip">Rojo + Git</li></ul>
+    <dl class="facts" id="about-facts" data-reveal><!--pre:facts-->
+      <div class="fact">
+        <dt class="fact__label">of work a day</dt>
+        <dd class="fact__val num">5-8h</dd>
       </div>
-      <div class="skills__group" data-reveal style="--d:1">
-        <h3 class="skills__label">Building &amp; modeling</h3>
-        <ul class="chips"><li class="chip">Maps &amp; lobbies</li><li class="chip">Stud style &amp; low-poly</li><li class="chip">Blender modeling</li><li class="chip">Rigging &amp; animation</li></ul>
+      <div class="fact">
+        <dt class="fact__label">days a week</dt>
+        <dd class="fact__val num">4-6</dd>
       </div>
-      <div class="skills__group" data-reveal style="--d:2">
-        <h3 class="skills__label">UI &amp; effects</h3>
-        <ul class="chips"><li class="chip">HUDs &amp; shops</li><li class="chip">Menus &amp; popups</li><li class="chip">Particles &amp; VFX</li></ul>
+      <div class="fact">
+        <dt class="fact__label">time zone, remote</dt>
+        <dd class="fact__val num">GMT+1</dd>
       </div>
-          <!--/pre:skills--></div>
+          <!--/pre:facts--></dl>
     <div class="how">
       <h3 class="how__title" data-reveal>How I work</h3>
       <ol class="timeline" id="about-process" data-reveal><!--pre:process-->
@@ -730,34 +766,15 @@
       <li class="timeline__step" data-reveal style="--d:2">
         <span class="timeline__node" aria-hidden="true"></span>
         <h4 class="timeline__title">Build</h4>
-        <p class="timeline__text">I work in your place 5-8 hours a day and post progress clips on Discord.</p>
+        <p class="timeline__text">I script and design in your place 5-8 hours a day and post progress clips on Discord.</p>
       </li>
       <li class="timeline__step" data-reveal style="--d:3">
         <span class="timeline__node" aria-hidden="true"></span>
         <h4 class="timeline__title">Ship</h4>
-        <p class="timeline__text">I test for exploits, data loss and mobile, then hand over clean, organized code.</p>
+        <p class="timeline__text">I test for exploits, data loss and phone screens, then hand over clean, organized code.</p>
       </li>
           <!--/pre:process--></ol>
     </div>
-  </section>
-
-  <!-- ========== Media ========== -->
-  <section class="section wrap" id="media" aria-labelledby="media-title">
-    <header class="section__head" data-reveal>
-      <h2 class="section__title" id="media-title">Clips from my games</h2>
-    </header>
-    <div class="clips" id="media-grid"><!--pre:media-->
-      <button class="clip spot" data-media="0" data-reveal style="--d:0" aria-label="Play Blocks Count Down Timer">
-        <span class="clip__media"><video src="assets/media/clip-01.mp4#t=0.5" preload="metadata" muted playsinline aria-hidden="true"></video><span class="clip__play"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span></span>
-        <span class="clip__title">Blocks Count Down Timer</span>
-        
-      </button>
-      <button class="clip spot" data-media="1" data-reveal style="--d:1" aria-label="Play Luckyblock open Animation">
-        <span class="clip__media"><video src="assets/media/clip-02.mp4#t=0.5" preload="metadata" muted playsinline aria-hidden="true"></video><span class="clip__play"><svg class="" aria-hidden="true"><use href="#ic-play"/></svg></span></span>
-        <span class="clip__title">Luckyblock open Animation</span>
-        
-      </button>
-          <!--/pre:media--></div>
   </section>
 
   <!-- ========== Contact ========== -->
@@ -767,19 +784,19 @@
     <p class="contact__lede" data-bind="contact-lede" data-reveal>Tell me what you need on Discord. I&#39;ll say if I can do it and when I can start.</p>
     <div class="pricing" id="contact-pricing"><!--pre:pricing-->
       <div class="price spot" data-reveal style="--d:0">
-        <div class="price__name">One role</div>
+        <div class="price__name">Scripting</div>
         <div class="price__val"><span class="num">$500</span><span class="price__per">/ month</span></div>
-        <div class="price__text">Scripting, building, modeling or UI</div>
+        <div class="price__text">Game systems, data, monetization and anti-exploit</div>
       </div>
       <div class="price spot" data-reveal style="--d:1">
-        <div class="price__name">Two roles</div>
-        <div class="price__val"><span class="num">$1,000</span><span class="price__per">/ month</span></div>
-        <div class="price__text">Any two, like scripting and building</div>
+        <div class="price__name">UI</div>
+        <div class="price__val"><span class="num">$500</span><span class="price__per">/ month</span></div>
+        <div class="price__text">HUDs, shops and menus, designed and wired up</div>
       </div>
       <div class="price spot price--featured" data-reveal style="--d:2">
-        <div class="price__name">Full dev</div>
-        <div class="price__val"><span class="num">$1,500</span><span class="price__per">/ month</span></div>
-        <div class="price__text">Scripts, maps, models and UI</div>
+        <div class="price__name">Scripting + UI</div>
+        <div class="price__val"><span class="num">$1,000</span><span class="price__per">/ month</span></div>
+        <div class="price__text">Both, from the server code to the last button</div>
       </div>
           <!--/pre:pricing--></div>
     <div class="channels" id="contact-channels"><!--pre:channels--><button class="channel spot" data-copy="16k_Caden" data-spark data-reveal style="--d:0" title="Click to copy">
@@ -811,7 +828,7 @@
 
 <footer class="foot">
   <div class="wrap foot__inner">
-    <span><span data-bind="name">16k_Caden</span>, <span data-bind="role">Fullstack Roblox Developer</span></span>
+    <span><span data-bind="name">16k_Caden</span>, <span data-bind="role">Roblox Scripter &amp; UI Designer</span></span>
     <span data-bind="location">GMT+1, remote</span>
     <a href="#welcome">Back to top</a>
   </div>

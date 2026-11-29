@@ -16,11 +16,11 @@ window.CONFIG = {
   identity: {
     name:      "16k_Caden",
     handle:    "@16k_Caden",
-    role:      "Fullstack Roblox Developer",
-    // Anything between *asterisks* gets the green-to-cyan gradient.
-    headline:  "One developer for your *whole Roblox game.*",
-    subline:   "I script, build, model and design UI. My {games} games have {visits} visits.",
-    description: "Fullstack Roblox developer for hire: scripting, building, 3D modeling and UI. {games} games with {visits} visits. From $500 a month.",
+    role:      "Roblox Scripter & UI Designer",
+    // Anything between *asterisks* gets the accent colour.
+    headline:  "Luau systems and *UI players love.*",
+    subline:   "I write the game logic and design the interfaces. My {games} games have {visits} visits.",
+    description: "Roblox scripter and UI designer for hire: Luau systems, data saving, shops, HUDs and menus. {games} games with {visits} visits. From $500 a month.",
     available: true,
     availableText:   "Open for work",
     unavailableText: "Booked",
@@ -46,9 +46,43 @@ window.CONFIG = {
      3. PRICING  (Contact tab). featured: true highlights a tier.
      ------------------------------------------------------------------ */
   pricing: [
-    { name: "One role",  price: "$500",   per: "/ month", text: "Scripting, building, modeling or UI" },
-    { name: "Two roles", price: "$1,000", per: "/ month", text: "Any two, like scripting and building" },
-    { name: "Full dev",  price: "$1,500", per: "/ month", text: "Scripts, maps, models and UI", featured: true },
+    { name: "Scripting",      price: "$500",   per: "/ month", text: "Game systems, data, monetization and anti-exploit" },
+    { name: "UI",             price: "$500",   per: "/ month", text: "HUDs, shops and menus, designed and wired up" },
+    { name: "Scripting + UI", price: "$1,000", per: "/ month", text: "Both, from the server code to the last button", featured: true },
+  ],
+
+  /* ---------------------------------------------------------------------
+     3b. WHAT I DO  (the two service cards under the games strip)
+     ------------------------------------------------------------------ */
+  services: [
+    {
+      icon: "ic-code",
+      title: "Scripting",
+      text: "Server-authoritative Luau that holds up with a full server and doesn't lose anyone's data.",
+      items: [
+        "Core loops: combat, vehicles, physics and racing",
+        "Progression: upgrades, rebirths, pets and hatching",
+        "Economy: currencies, shops, gamepasses and dev products",
+        "Saving with ProfileStore and DataStores, plus offline income",
+        "Guard and NPC AI, turn-based games and matchmaking",
+        "Server-side checks that keep exploiters out",
+      ],
+      tools: ["Luau", "Knit", "ProfileStore", "DataStores", "Rojo + Git"],
+    },
+    {
+      icon: "ic-layout",
+      title: "UI",
+      text: "Interfaces that read in a glance on a phone and feel good to tap, built and scripted by the same person.",
+      items: [
+        "HUDs: currency, stat bars, timers and boosts",
+        "Shops, inventories, codes and gamepass prompts",
+        "Menus, settings, popups and notifications",
+        "Tweened opening animations, like lucky blocks and crates",
+        "Layouts that scale from phone to PC",
+        "Wired straight to the game code, no hand-off",
+      ],
+      tools: ["Roblox UI", "TweenService", "Mobile-first layouts"],
+    },
   ],
 
   /* ---------------------------------------------------------------------
@@ -56,27 +90,19 @@ window.CONFIG = {
      ------------------------------------------------------------------ */
   about: {
     bio: [
-      "I'm Caden, a fullstack Roblox developer. I've been making Roblox games for {years}+ years, and the {games} on this site have {visits} visits between them: simulators, tycoons, obbies, horror, escape and steal-a games.",
-      "Studios hire me because I cover the whole game: Luau systems, maps and lobbies, Blender models and rigs, and the UI players tap on. One person, one Discord chat, no hand-offs.",
+      "I'm Caden, a Roblox scripter and UI designer. I've been making Roblox games for {years}+ years, and the {games} on this site have {visits} visits between them: simulators, tycoons, obbies, horror, escape and steal-a games.",
+      "I do two things: the Luau that runs the game and the UI players use to play it. Because the same person writes both, buttons, shops and HUDs are hooked up to real data from day one, with nothing lost between a designer and a scripter.",
     ],
-    skills: [
-      {
-        label: "Scripting",
-        items: ["Luau", "Knit", "ProfileStore & DataStores", "Shops & gamepasses", "Anti-exploit", "Rojo + Git"],
-      },
-      {
-        label: "Building & modeling",
-        items: ["Maps & lobbies", "Stud style & low-poly", "Blender modeling", "Rigging & animation"],
-      },
-      {
-        label: "UI & effects",
-        items: ["HUDs & shops", "Menus & popups", "Particles & VFX"],
-      },
+    // Short facts shown next to the bio: when and how much you work.
+    facts: [
+      { value: "5-8h",  label: "of work a day" },
+      { value: "4-6",   label: "days a week" },
+      { value: "GMT+1", label: "time zone, remote" },
     ],
     process: [
       { n: "01", title: "Scope", text: "We agree on the features, the deadline and the monthly price before I start." },
-      { n: "02", title: "Build", text: "I work in your place 5-8 hours a day and post progress clips on Discord." },
-      { n: "03", title: "Ship",  text: "I test for exploits, data loss and mobile, then hand over clean, organized code." },
+      { n: "02", title: "Build", text: "I script and design in your place 5-8 hours a day and post progress clips on Discord." },
+      { n: "03", title: "Ship",  text: "I test for exploits, data loss and phone screens, then hand over clean, organized code." },
     ],
   },
 
@@ -135,8 +161,8 @@ window.CONFIG = {
       contribution: "Bow combat, lucky block rolls, damage and luck upgrades, rebirths." },   // Bow for Lucky Blocks
     { universeId: 8471471873, placeId: 93108774146455, role: "Scripter",
       contribution: "Ragdoll launch physics and distance upgrades." },   // Fling a Brainrot
-    { universeId: 10770035099, placeId: 102399059182565, role: "Developer",
-      contribution: "Whole game: tree chopping, egg catching, guard chases and hatching." },   // Chop a Lucky Nest
+    { universeId: 10770035099, placeId: 102399059182565, role: "Scripting & UI",
+      contribution: "All scripting and UI: tree chopping, egg catching, guard chases and hatching." },   // Chop a Lucky Nest
     { universeId: 9855239414, placeId: 71872042924927, role: "Scripter",
       contribution: "Stealth runs past cameras and guards, brainrot income and upgrades." },   // Escape Supermarket for Brainrots!
     { universeId: 5829071530, placeId: 16989186790, role: "Scripter",
@@ -147,8 +173,8 @@ window.CONFIG = {
       contribution: "Speed per step, noob evolutions and unlockable worlds." },   // +1 Speed Noob Escape
     { universeId: 9551152786, placeId: 83830555014105, role: "Scripter",
       contribution: "Tsunami waves, collecting, base slots and upgrades." },   // Escape Tsunami to Steal Waifus
-    { universeId: 10768217698, placeId: 97827991493021, role: "Developer",
-      contribution: "Whole game: boats, crate deliveries, training and creature feeding." },   // Feed the Creature
+    { universeId: 10768217698, placeId: 97827991493021, role: "Scripting & UI",
+      contribution: "All scripting and UI: boats, crate deliveries, training and creature feeding." },   // Feed the Creature
     { universeId: 10766728783, placeId: 105756703188805, role: "Scripter",
       contribution: "Item pickup and sorting across store maps, with auto-save." },   // Sort the Ducks
     { universeId: 9742452738, placeId: 91087372456657, role: "Scripter",
@@ -169,29 +195,25 @@ window.CONFIG = {
       contribution: "Tag and place brainrots, with offline earnings." },   // Tag a Brainrot
     { universeId: 10768184152, placeId: 130237662544324, role: "Scripter",
       contribution: "8-player waterslide racing with momentum and launch physics." },   // Waterslide Race
-    { universeId: 10766457988, placeId: 126242985657410, role: "Developer",
-      contribution: "Boats to 7 islands, egg hooking, jetski guards and hatching." },   // Sail to Steal Eggs
+    { universeId: 10766457988, placeId: 126242985657410, role: "Scripting & UI",
+      contribution: "All scripting and UI: boats to 7 islands, egg hooking, jetski guards and hatching." },   // Sail to Steal Eggs
     { universeId: 8770927660, placeId: 140049315593804, role: "Scripter",
       contribution: "Pet feeding and growth loop." },   // Feed Your Pets
   ],
 
   /* ---------------------------------------------------------------------
-     5b. BUILDS & MODELS — screenshots of maps, models and UI you made.
-     Images live in assets/gallery/. tag is one word (Building, Modeling,
-     UI, Gameplay). Tiles sit two per row; size: "full" makes a full-width
-     banner. Keep an even number of normal tiles so no row is left half empty.
+     5b. SHOWCASE — screenshots of systems you scripted and UI you made.
+     Images live in assets/gallery/. tag is one word (UI, Scripting).
+     Tiles sit two per row; size: "full" makes a full-width banner.
+     Keep an even number of normal tiles so no row is left half empty.
      ------------------------------------------------------------------ */
   gallery: [
-    { src: "assets/gallery/megalodon-v3.webp", tag: "Modeling",
-      title: "Megalodon V3", caption: "Remade in Blender on the original rig, so every in-game animation still works." },
-    { src: "assets/gallery/eel-v3.webp", tag: "Modeling",
-      title: "Eel V3", caption: "Voxel eel with glowing markings, rigged and animated for Feed the Creature." },
-    { src: "assets/gallery/ftc-harbor.webp", tag: "Gameplay",
-      title: "Feed the Creature: harbor", caption: "Boats, crate piles, shops and NPC workers I scripted on the harbor." },
-    { src: "assets/gallery/ftc-training-island.webp", tag: "Gameplay",
-      title: "Feed the Creature: training", caption: "Crane training system with level-ups and strength multipliers." },
     { src: "assets/gallery/ftc-hud.webp", size: "full", tag: "UI",
       title: "Feed the Creature: HUD", caption: "Feed bar, stat rows, food packs, shop and boosts, with the cargo bar." },
+    { src: "assets/gallery/ftc-harbor.webp", tag: "Scripting",
+      title: "Feed the Creature: harbor", caption: "Boats, crate deliveries, shops and NPC workers I scripted on the harbor." },
+    { src: "assets/gallery/ftc-training-island.webp", tag: "Scripting",
+      title: "Feed the Creature: training", caption: "Crane training system with level-ups and strength multipliers." },
   ],
 
   /* ---------------------------------------------------------------------
@@ -204,8 +226,8 @@ window.CONFIG = {
   media: [
     // Downloaded from your X posts and stored locally, so they can't expire
     // or get rate-limited the way hotlinked twimg.com URLs do.
-    { type: "video", src: "assets/media/clip-01.mp4", title: "Blocks Count Down Timer", caption: "" },
-    { type: "video", src: "assets/media/clip-02.mp4", title: "Luckyblock open Animation", caption: "" },
+    { type: "video", src: "assets/media/clip-01.mp4", title: "Block countdown timer", caption: "" },
+    { type: "video", src: "assets/media/clip-02.mp4", title: "Lucky block opening animation", caption: "" },
   ],
 
   /* ---------------------------------------------------------------------
