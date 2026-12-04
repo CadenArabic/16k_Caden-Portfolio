@@ -1,0 +1,59 @@
+name: iOS build
+
+on:
+  push:
+    paths:
+      - "StudyApp/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: StudyApp
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build for the iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project StudyDeck.xcodeproj -scheme StudyDeck \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|warning: unre|BUILD|\*\*" || true
+          test -d build/Build/Products/Debug-iphonesimulator/StudyDeck.app
+
+      - name: Screenshot each tab in the simulator
+        continue-on-error: true
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          devices = json.load(sys.stdin)['devices']
+          print(next(d['udid'] for k, v in sorted(devices.items(), reverse=True) if 'iOS' in k for d in v if d['name'].startswith('iPhone')))")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/StudyDeck.app
+          mkdir -p shots
+          for tab in 0 1 2; do
+            xcrun simctl launch --terminate-running-process "$UDID" com.cadenarabic.studydeck -startTab $tab
+            sleep 8
+            xcrun simctl io "$UDID" screenshot "shots/tab$tab.png"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: StudyApp/shots
+          if-no-files-found: ignore
