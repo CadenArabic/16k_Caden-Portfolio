@@ -6,6 +6,8 @@
   const small = () => innerWidth <= 800 || innerHeight <= 600;
   const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const thrifty = !!(navigator.connection && navigator.connection.saveData);
+  /* 1080p needs about 6 Mbps; below 8 the 720p files start faster and don't stall. */
+  const slow = thrifty || !!(navigator.connection && navigator.connection.downlink < 8);
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.defaults({ ease: "expo.out" });
@@ -106,9 +108,11 @@
     $$("[data-player]", root).forEach((box) => {
       const v = $("video", box), cut = $(".cut", box), head = $(".head", box), tc = $(".tc", box), pp = $(".pp", box), segs = $$(".seg", box), len = +box.dataset.length;
       let held = false;
-      const load = () => { if (v.src) return; v.preload = "auto"; v.src = `/assets/video/${box.dataset.file}-${innerWidth * devicePixelRatio > 1200 && !thrifty ? 1080 : 720}.mp4`; };
+      const load = () => { if (v.src) return; v.preload = "auto"; v.src = `/assets/video/${box.dataset.file}-${innerWidth * devicePixelRatio > 1200 && !slow ? 1080 : 720}.mp4`; };
       const hold = (x) => { if (x !== held) { held = x; music.hold(x ? 1 : -1); } };
-      const play = () => { load(); if (playing && playing !== v) playing.pause(); playing = v; box.classList.add("live"); v.play().catch(() => {}); };
+      const play = () => { if (playing && playing !== v) playing.free(); playing = v; load(); box.classList.add("live"); v.play().catch(() => {}); };
+      /* Unload a trailer when another one starts, so it stops downloading. */
+      v.free = () => { v.pause(); hold(false); cancelAnimationFrame(raf); v.removeAttribute("src"); v.load(); pp.classList.remove("on"); box.classList.remove("live"); draw(); };
       const toggle = () => (v.paused ? play() : v.pause());
       const draw = () => {
         const t = v.currentTime, p = Math.min(1, t / len);
@@ -144,7 +148,7 @@
         if (document.fullscreenElement) document.exitFullscreen(); else if (box.requestFullscreen) box.requestFullscreen(); else if (v.webkitEnterFullscreen) { load(); v.webkitEnterFullscreen(); }
       });
       draw();
-      off.push(() => { v.pause(); hold(false); cancelAnimationFrame(raf); v.removeAttribute("src"); v.load(); if (playing === v) playing = null; });
+      off.push(() => { v.free(); if (playing === v) playing = null; });
     });
   }
 
