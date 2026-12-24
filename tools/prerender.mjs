@@ -208,10 +208,8 @@ bindTo("response-time", R.esc(C.contact.responseTime || ""));
 bindTo("contact-lede", R.esc(C.contact.lede || ""));
 
 /* Same order and slices as app.js: most players first, then visits, closed
-   last; 4 cards in the hero deck, 5 in the bento, the rest in the grid. */
+   last; 5 featured, the rest in the grid. */
 const rows = R.sortRows(R.gameRows(C, games));
-region("swap", rows.filter((g) => g.thumb).slice(0, 4).map(R.swapCard).join(""));
-region("loop", rows.filter((g) => g.thumb).map(R.loopItem).join(""));
 region("featured", rows.slice(0, 5).map(R.featuredCard).join(""));
 region("games", rows.slice(5).map(R.gameCard).join(""));
 region("bio", R.bio(C.about.bio, vars));
@@ -221,6 +219,7 @@ region("process", R.process(C.about.process));
 region("media", R.media(C.media));
 region("gallery", R.gallery(C.gallery));
 region("ui", R.uiShots(C.ui));
+region("reel", R.reel(C.ui));
 region("tweet", R.tweet(C.ui));
 region("pricing", R.pricing(C.pricing));
 region("channels", R.channels(R.channelItems(C.contact)));

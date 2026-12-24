@@ -32,7 +32,13 @@
       ]
     },
     {
-      "source": "/assets/media/(.*)",
+      "source": "/assets/(fonts|vendor)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
+      ]
+    },
+    {
+      "source": "/assets/(media|audio)/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400" }
       ]
