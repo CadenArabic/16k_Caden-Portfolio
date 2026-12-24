@@ -146,6 +146,7 @@ h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; }
 .stage__title { --stroke: clamp(9px, 1vw, 14px); font: 400 clamp(40px, 6.2vw, 82px)/1 var(--display); }
 .stage__title--xl { font-size: clamp(44px, 7.4vw, 100px); }
 .stage__lede { --stroke: 5px; text-wrap: balance; margin: 14px auto 0; max-width: 34em; font-size: clamp(17px, 1.5vw, 20px); font-weight: 600; line-height: 1.45; }
+.js .stage__title + .stage__lede { opacity: 0; transition: opacity .4s .25s; } .js .stage__title.is-in + .stage__lede { opacity: 1; }
 [data-title] .l { display: inline-block; white-space: pre; }
 .js [data-title]:not(.is-in) .l { opacity: 0; }
 [data-title].is-in .l { animation: letter .7s var(--spring) both; animation-delay: calc(var(--i) * 26ms); }
