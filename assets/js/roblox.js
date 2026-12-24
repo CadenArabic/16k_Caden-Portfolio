@@ -191,8 +191,7 @@ window.RobloxStats = (function () {
     const cached = readCache();
     const games = (cached && cached.games && cached.games.length) ? cached.games : fromSnapshot();
     if (!games) return null;
-    const saved = !(cached && cached.games && cached.games.length);   // from the prerender, not a recent fetch
-    return { games, totals: totalsOf(games), status: saved ? "loading" : "cached" };
+    return { games, totals: totalsOf(games), status: "cached" };
   }
 
   return { load, peekCache };

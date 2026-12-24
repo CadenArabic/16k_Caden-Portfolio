@@ -16,7 +16,7 @@
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const icon = (id, cls) =>
-    `<svg${cls ? ` class="${cls}"` : ""} aria-hidden="true"><use href="#${id}"/></svg>`;
+    `<svg class="${cls || ""}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
   function compact(n) {
     if (n === null || n === undefined || isNaN(n)) return "—";
@@ -68,28 +68,30 @@
 
   const bio = (paras, vars) => paras.map((p) => `<p>${esc(fill(p, vars))}</p>`).join("");
 
-  const facts = (items, vars) => (items || []).map((f) => `
+  const facts = (items, vars) => (items || []).map((f, i) => `
       <div class="fact">
-        <dt>${esc(fill(f.label, vars))}</dt>
-        <dd>${esc(fill(f.value, vars))}</dd>
+        <dt class="fact__label">${esc(fill(f.label, vars))}</dt>
+        <dd class="fact__val num">${esc(fill(f.value, vars))}</dd>
       </div>`).join("");
 
-  /* ---- What I do: one window per service -------------------------------- */
+  /* ---- What I do: one card per service --------------------------------- */
 
   const services = (items) => (items || []).map((s, i) => `
-      <article class="win win--${i % 2 ? "blue" : "green"}" data-pop style="--d:${i}">
-        <header class="win__bar"><h3 class="win__title">${icon(s.icon || "ic-code")}<span>${esc(s.title)}</span></h3></header>
-        <div class="win__body">
-          <p class="win__lead">${esc(s.text)}</p>
-          <ul class="ticks">${(s.items || []).map((it) => `<li>${icon("ic-check")}<span>${esc(it)}</span></li>`).join("")}</ul>
-          ${s.tools && s.tools.length ? `<ul class="slots" aria-label="Tools">${s.tools.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+      <article class="service spot" data-reveal style="--d:${i}">
+        <div class="service__head">
+          <span class="service__icon">${icon(s.icon || "ic-code")}</span>
+          <h3 class="service__title">${esc(s.title)}</h3>
         </div>
+        <p class="service__text">${esc(s.text)}</p>
+        <ul class="service__list">${(s.items || []).map((it) => `<li>${icon("ic-check")}<span>${esc(it)}</span></li>`).join("")}</ul>
+        ${s.tools && s.tools.length ? `<ul class="chips service__tools" aria-label="Tools">${s.tools.map((t) => `<li class="chip">${esc(t)}</li>`).join("")}</ul>` : ""}
       </article>`).join("");
 
-  const process = (steps) => steps.map((s) => `
-      <li class="quest">
-        <span class="quest__box">${icon("ic-check")}</span>
-        <div><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>
+  const process = (steps) => steps.map((s, i) => `
+      <li class="timeline__step" data-reveal style="--d:${i + 1}">
+        <span class="timeline__node" aria-hidden="true"></span>
+        <h4 class="timeline__title">${esc(s.title)}</h4>
+        <p class="timeline__text">${esc(s.text)}</p>
       </li>`).join("");
 
   /* ---- Games ----------------------------------------------------------- */
@@ -140,9 +142,9 @@
     : `<span class="thumb-fallback">${icon("ic-cube")}</span>`;
 
   const ccu = (g) => g.closed
-    ? `<span class="tag tag--off">Closed</span>`
+    ? `<span class="badge badge--muted">Closed</span>`
     : g.playing != null
-      ? `<span class="tag tag--live" data-ccu="${g.id}"${g.playing > 0 ? "" : " hidden"}>${compact(g.playing)} playing</span>`
+      ? `<span class="badge${g.playing > 0 ? " badge--live" : ""}" data-ccu="${g.id}">${compact(g.playing)} playing</span>`
       : "";
 
   /* A card is one link to the game when it has one, so the whole tile is the
@@ -151,56 +153,76 @@
     ? `<a class="${cls}" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" ${attrs}>${inner}</a>`
     : `<div class="${cls}" ${attrs}>${inner}</div>`;
 
-  const cardBody = (g) => `
-        <span class="level__body">
-          <span class="level__name">${esc(g.name.trim())}</span>
-          ${g.contribution ? `<span class="level__does">${esc(g.contribution)}</span>` : ""}
-          <span class="level__meta"><span>${esc(g.role)}</span><span data-visits="${g.id}">${compact(g.visits)} visits</span></span>
-        </span>`;
+  /* Top games: a bento with one large tile and four small ones. */
+  const featuredCard = (g, i) => wrapLink(g, `feat spot${i === 0 ? " feat--lead" : ""}`,
+    `data-reveal style="--d:${i}"`, `
+        <span class="feat__media">${thumb(g, i === 0)}${ccu(g)}</span>
+        <span class="feat__body">
+          <span class="feat__name">${esc(g.name)}</span>
+          <span class="feat__meta"><span>${esc(g.role)}</span><span class="num" data-visits="${g.id}">${compact(g.visits)} visits</span></span>
+          ${g.contribution ? `<span class="feat__does">${esc(g.contribution)}</span>` : ""}
+        </span>`);
 
-  /* Level select: five featured games, then the grid. */
-  const featuredCard = (g, i) => wrapLink(g, `level${i === 0 ? " level--lead" : ""}`,
-    `data-pop data-tilt style="--d:${i}"`, `
-        <span class="level__media">${thumb(g)}${ccu(g)}</span>${cardBody(g)}`);
-  const gameCard = (g, i) => wrapLink(g, "level level--small", `style="--d:${i % 4}"`, `
-        <span class="level__media">${thumb(g)}${ccu(g)}</span>${cardBody(g)}`);
+  const gameCard = (g, i) => wrapLink(g, "game spot", `style="--d:${i % 4}"`, `
+        <span class="game__media">${thumb(g)}${ccu(g)}</span>
+        <span class="game__body">
+          <span class="game__name" title="${esc(g.name)}">${esc(g.name)}</span>
+          ${g.contribution ? `<span class="game__does">${esc(g.contribution)}</span>` : ""}
+          <span class="game__meta"><span>${esc(g.role)}</span><span class="num" data-visits="${g.id}">${compact(g.visits)} visits</span></span>
+        </span>`);
 
-  /* ---- Clips and screenshots -------------------------------------------- */
+  /* The 3D deck in the hero (a port of React Bits' Card Swap). */
+  const swapCard = (g, i) => wrapLink(g, "swap__card", `style="--i:${i}" aria-label="${esc(g.name)}"`, `
+        <span class="swap__head">
+          <span class="swap__icon">${icon("ic-gamepad")}</span>
+          <span class="swap__title">${esc(g.name)}</span>
+          <span class="swap__visits num">${compact(g.visits)}</span>
+        </span>
+        <span class="swap__media">${thumb(g, i === 0)}</span>`);
+
+  /* The endless strip of every game (a port of React Bits' Logo Loop). */
+  const loopItem = (g) => `
+        <li class="loop__item">
+          <span class="loop__thumb">${thumb(g)}</span>
+          <span class="loop__name">${esc(g.name)}</span>
+        </li>`;
+
+  function bars(games) {
+    const top = (games || []).filter((g) => g.visits > 0).sort((a, b) => b.visits - a.visits).slice(0, 3);
+    if (!top.length) return "";
+    return top.map((g) => `<li><span>${esc(g.name)}</span><span class="num">${compact(g.visits)}</span></li>`).join("");
+  }
+
+  /* ---- Media ----------------------------------------------------------- */
 
   const mediaTile = (m, i) => {
-    const visual = m.type === "video"
-      ? `<video ${m.poster ? `poster="${esc(m.poster)}"` : ""} ${m.preview ? `data-preview="${esc(m.preview)}"` : `src="${esc(m.src)}#t=0.5"`} preload="none" muted loop playsinline aria-hidden="true" tabindex="-1"></video>`
-      : `<img src="${esc(m.type === "youtube" ? `https://img.youtube.com/vi/${m.src}/hqdefault.jpg` : m.src)}" alt="" loading="lazy">`;
+    const isVideo = m.type === "youtube" || m.type === "video";
+    const visual = m.type === "video" && !m.poster
+      ? `<video src="${esc(m.src)}#t=0.5" preload="metadata" muted playsinline aria-hidden="true"></video>`
+      : `<img src="${esc(m.type === "youtube" ? `https://img.youtube.com/vi/${m.src}/hqdefault.jpg` : (m.poster || m.src))}" alt="${esc(m.title || "Work sample")}" loading="lazy">`;
     return `
-      <button class="shot shot--clip" data-media="${i}" data-pop style="--d:${i}" aria-label="Play ${esc(m.title || "clip")} with sound">
-        <span class="shot__media" style="aspect-ratio:16/9">${visual}<span class="shot__play">${icon("ic-play")}</span></span>
-        <span class="shot__body"><span class="shot__title">${esc(m.title || "Untitled")}</span>${m.caption ? `<span class="shot__caption">${esc(m.caption)}</span>` : ""}</span>
+      <button class="clip spot" data-media="${i}" data-reveal style="--d:${i}" aria-label="Play ${esc(m.title || "clip")}">
+        <span class="clip__media">${visual}${isVideo ? `<span class="clip__play">${icon("ic-play")}</span>` : ""}</span>
+        <span class="clip__title">${esc(m.title || "Untitled")}</span>
+        ${m.caption ? `<span class="clip__caption">${esc(m.caption)}</span>` : ""}
       </button>`;
   };
   const media = (items) => (items || []).map(mediaTile).join("");
 
+  /* Builds & models: a bento of screenshots, caption under each image. */
   const shot = (s, i, key) => `
-      <button class="shot${s.size ? " shot--" + esc(s.size) : ""}" data-${key}="${i}" data-pop style="--d:${i % 2}" aria-label="View ${esc(s.title)}">
+      <button class="shot spot${s.size ? " shot--" + esc(s.size) : ""}${s.right ? " shot--right" : ""}" data-${key || "gallery"}="${i}" data-reveal style="--d:${i % 3}" aria-label="View ${esc(s.title)}">
         <span class="shot__media"${s.ratio ? ` style="aspect-ratio:${esc(s.ratio)}"` : ""}><img src="${esc(s.src)}" alt="${esc(s.title)}" loading="lazy" width="1280" height="720"></span>
-        <span class="shot__body"><span class="shot__title">${esc(s.title)}</span>${s.caption ? `<span class="shot__caption">${esc(s.caption)}</span>` : ""}</span>
+        <span class="shot__body">
+          <span class="shot__tag">${esc(s.tag || "")}</span>
+          <span class="shot__title">${esc(s.title)}</span>
+          ${s.caption ? `<span class="shot__caption">${esc(s.caption)}</span>` : ""}
+        </span>
       </button>`;
   const gallery = (items) => (items || []).map((s, i) => shot(s, i, "gallery")).join("");
-  const uiShots = (ui) => ((ui && ui.shots) || []).map((s, i) => shot(s, i, "ui")).join("");
 
-  /* The showreel: app.js moves the camera, this is the set it moves over. */
-  const reel = (ui) => {
-    const r = (ui && ui.reel) || [];
-    if (!r.length) return "";
-    return `
-      <div class="reel__screen" id="reel-screen">
-        ${r.map((f, i) => `<img class="reel__img${i === 0 ? " is-on" : ""}" src="${esc(f.src)}" alt="${esc(f.name)}" loading="lazy" data-reel="${i}">`).join("")}
-        <p class="reel__say" id="reel-say">${esc(r[0].shots[0].say)}</p>
-      </div>
-      <div class="reel__deck">
-        <button class="btn btn--square btn--yellow" id="reel-toggle" aria-label="Pause the showreel">${icon("ic-pause")}</button>
-        <div class="reel__tabs">${r.map((f, i) => `<button class="reel__tab" data-reel-tab="${i}" aria-pressed="${i === 0}"><span>${esc(f.name)}</span><i></i></button>`).join("")}</div>
-      </div>`;
-  };
+  /* UI work: the same tiles, opened in their own lightbox set. */
+  const uiShots = (ui) => ((ui && ui.shots) || []).map((s, i) => shot(s, i, "ui")).join("");
 
   /* An X post with a video. app.js swaps it for X's player when the section
      comes into view; without that it stays a plain link to the post. */
@@ -208,8 +230,8 @@
     if (!ui || !ui.tweet) return "";
     const url = `https://x.com/${encodeURIComponent(ui.tweetUser || "i")}/status/${encodeURIComponent(ui.tweet)}`;
     return `
-      <blockquote class="twitter-tweet" data-dnt="true" data-align="center" data-conversation="none">
-        <a class="btn btn--white" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon("ic-play")}<span>Watch the UI clip on X</span></a>
+      <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-align="center" data-conversation="none">
+        <a class="tweet__link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon("ic-play")}<span>Watch the UI clip on X</span></a>
       </blockquote>`;
   };
 
@@ -245,26 +267,31 @@
   }
 
   const channels = (items) => items.map((it, i) => {
-    const cls = `btn channel ${i === 0 ? "btn--blurple channel--main" : "btn--white"}`;
-    const inner = `${icon(it.icon)}<span class="channel__text"><small>${esc(it.action === "copy" ? "Copy my " + it.label : it.label)}</small><b>${esc(it.value)}</b></span>`;
+    const inner = `
+        <span class="channel__icon">${icon(it.icon)}</span>
+        <span class="channel__text">
+          <span class="channel__label">${esc(it.label)}</span>
+          <span class="channel__val">${esc(it.value)}</span>
+        </span>`;
+    const attrs = `data-reveal style="--d:${i}" title="${esc(it.hint)}"`;
     return it.href
-      ? `<a class="${cls}" href="${esc(it.href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
-      : `<button class="${cls}" data-copy="${esc(it.value)}">${inner}</button>`;
+      ? `<a class="channel spot" href="${esc(it.href)}" target="_blank" rel="noopener noreferrer" ${attrs}>${inner}</a>`
+      : `<button class="channel spot" data-copy="${esc(it.value)}" data-spark ${attrs}>${inner}</button>`;
   }).join("");
 
-  const pricing = (tiers) => (tiers || []).map((t) => `
-      <div class="offer">
-        <div class="offer__main">
-          <h3 class="offer__name">${esc(t.name)}</h3>
-          <p class="offer__price">${esc(t.price)}<small>${esc(t.per || "")}</small></p>
-          <p class="offer__text">${esc(t.text)}</p>
+  const pricing = (tiers) => (tiers || []).map((t, i) => `
+      <div class="price spot${t.featured ? " price--featured" : ""}${t.includes ? " price--wide" : ""}" data-reveal style="--d:${i}">
+        <div class="price__main">
+          <div class="price__name">${esc(t.name)}</div>
+          <div class="price__val"><span class="num">${esc(t.price)}</span><span class="price__per">${esc(t.per || "")}</span></div>
+          <div class="price__text">${esc(t.text)}</div>
         </div>
-        ${t.includes ? `<ul class="ticks">${t.includes.map((it) => `<li>${icon("ic-check")}<span>${esc(it)}</span></li>`).join("")}</ul>` : ""}
+        ${t.includes ? `<ul class="price__list">${t.includes.map((it) => `<li>${icon("ic-check")}<span>${esc(it)}</span></li>`).join("")}</ul>` : ""}
       </div>`).join("");
 
   root.Render = {
     esc, icon, compact, full, short, plus, fill, emphasise, tokens,
-    bio, facts, services, process, gameRows, sortRows, featuredCard, gameCard,
-    media, gallery, uiShots, reel, tweet, channelItems, channels, pricing,
+    bio, facts, services, process, gameRows, sortRows, featuredCard, gameCard, swapCard, loopItem, bars,
+    media, gallery, uiShots, tweet, channelItems, channels, pricing,
   };
 })(typeof window !== "undefined" ? window : globalThis);

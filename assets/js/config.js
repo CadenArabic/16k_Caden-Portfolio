@@ -18,8 +18,8 @@ window.CONFIG = {
     handle:    "@16k_Caden",
     role:      "Roblox Scripter & UI Designer",
     // Anything between *asterisks* gets the accent colour.
-    headline:  "I script Roblox games and *design their UI.*",
-    subline:   "{experience} The {games} games on this site have {visits} visits.",
+    headline:  "Luau systems and *UI players love.*",
+    subline:   "I write the game logic and design the interfaces. {experience}",
     description: "Roblox scripter and UI designer for hire: Luau systems, data saving, shops, HUDs and menus. {experience} {games} games with {visits} visits. $500 to $1,500 a month.",
     available: true,
     availableText:   "Open for work",
@@ -31,13 +31,6 @@ window.CONFIG = {
     yearsScripting:  5,
     experience:      "Eight years making games, five of them scripting.",
   },
-
-  /* ---------------------------------------------------------------------
-     1b. MUSIC  (starts on the visitor's first click, tap or key press)
-     To use your own track, point src at an mp3 and delete loopSeconds.
-     volume goes from 0 to 1. src: "" turns the music off for everyone.
-     ------------------------------------------------------------------ */
-  music: { src: "assets/audio/theme.mp3", loopSeconds: 80, volume: 0.3 },
 
   /* ---------------------------------------------------------------------
      2. CONTACT  (used by the Contact tab + every CTA on the site)
@@ -153,9 +146,11 @@ window.CONFIG = {
     { universeId: 9889664408, placeId: 97071633125628, role: "Scripter",
       contribution: "Shrink zones, lucky block rolls, guard AI and brainrot upgrades." },   // Shrink for Lucky Blocks
     { universeId: 10154654970, placeId: 71178322219919, role: "Scripter", closed: true,
+      thumb: "https://tr.rbxcdn.com/180DAY-c2f2d09b4b9d0b61ac70c7af7cd65037/768/432/Image/Png/noFilter",
       fallback: { name: "Roll in a Minecart", visits: 258278, favorites: 564 },
       contribution: "Shopping cart physics with brakes, obstacles and crash effects." },   // Roll in a Minecart (unavailable since 2026-11-07)
     { universeId: 10486990560, placeId: 73834606570962, role: "Scripter", closed: true,
+      thumb: "https://tr.rbxcdn.com/180DAY-8e53e042050f1cadf862977586876c8d/768/432/Image/Png/noFilter",
       fallback: { name: "+1 Speed Rock Cave Escape", visits: 233580, favorites: 4115 },
       contribution: "+1 speed per step, multipliers, races and rock smashing." },   // +1 Speed Rock Cave Escape (unavailable since 2026-11-07)
     { universeId: 9715259353, placeId: 116990588746086, role: "Scripter",
@@ -233,30 +228,6 @@ window.CONFIG = {
      (the number at the end of the post's URL). Leave "" to hide it.
      ------------------------------------------------------------------ */
   ui: {
-    /* The showreel: a camera that moves over each screen. x and y are where it
-       looks (0 to 1 across the image), zoom is how close, say is the caption. */
-    reel: [
-      { src: "assets/ui/tool-shop.webp", name: "Tool shop", shots: [
-        { x: .5,  y: .5,  zoom: 1,    say: "A shop with 21 tools on one screen" },
-        { x: .42, y: .45, zoom: 2.1,  say: "Every item shows its rarity before you tap it" },
-        { x: .4,  y: .69, zoom: 2.5,  say: "Buy best, sort and the restock timer in one row" },
-        { x: .705, y: .5, zoom: 2.2,  say: "Pick an item and its stats and price open beside it" } ] },
-      { src: "assets/ui/pepper-shop.webp", name: "Cooking shop", shots: [
-        { x: .5,  y: .48, zoom: 1.25, say: "A cooking shop with its own shopkeeper" },
-        { x: .43, y: .17, zoom: 2.6,  say: "The chef talks to you while you browse" },
-        { x: .57, y: .45, zoom: 2.4,  say: "Details, favourites and search above the grid" },
-        { x: .33, y: .73, zoom: 2.7,  say: "The current quest stays pinned to the shop" } ] },
-      { src: "assets/ui/victory-hud.webp", name: "Victory and HUD", shots: [
-        { x: .5,  y: .5,  zoom: 1,    say: "A full HUD kit in one style" },
-        { x: .5,  y: 0.535, zoom: 2.2,  say: "Gold and time first, then one clear way out" },
-        { x: .86, y: .5,  zoom: 2.4,  say: "Objectives count up on the right" },
-        { x: .13, y: .79, zoom: 2.4,  say: "Backpack, health and energy within thumb reach" } ] },
-      { src: "assets/ui/ftc-hud.webp", name: "Feed the Creature", shots: [
-        { x: .5,  y: .5,  zoom: 1.2,  say: "Live in Feed the Creature" },
-        { x: .5,  y: .08, zoom: 2.6,  say: "The feed bar, with food packs right under it" },
-        { x: .1,  y: .4,  zoom: 2.8,  say: "Coins, boat speed, strength and beasts" },
-        { x: .92, y: .4,  zoom: 2.8,  say: "Shop and boosts on the other side" } ] },
-    ],
     tweet: "2123860164872908900",
     tweetUser: "Caden__Pro",
     shots: [
@@ -273,8 +244,6 @@ window.CONFIG = {
 
   /* ---------------------------------------------------------------------
      6. MEDIA — videos and images of your work.
-     preview: a short silent loop that plays on the page (the full clip, with
-     sound, opens when someone presses it). poster: the still shown first.
      type: "image"   → src = path or URL to an image
      type: "youtube" → src = the video ID only (e.g. "dQw4w9WgXcQ")
      type: "video"   → src = path or URL to an .mp4
@@ -283,8 +252,8 @@ window.CONFIG = {
   media: [
     // Downloaded from your X posts and stored locally, so they can't expire
     // or get rate-limited the way hotlinked twimg.com URLs do.
-    { type: "video", src: "assets/media/clip-01.mp4", preview: "assets/media/preview-01.mp4", poster: "assets/media/poster-01.webp", title: "Block countdown timer", caption: "" },
-    { type: "video", src: "assets/media/clip-02.mp4", preview: "assets/media/preview-02.mp4", poster: "assets/media/poster-02.webp", title: "Lucky block opening animation", caption: "" },
+    { type: "video", src: "assets/media/clip-01.mp4", title: "Block countdown timer", caption: "" },
+    { type: "video", src: "assets/media/clip-02.mp4", title: "Lucky block opening animation", caption: "" },
   ],
 
   /* ---------------------------------------------------------------------

@@ -40,8 +40,8 @@ window.SNAPSHOT = {
   "10768184152": "assets/thumbs/10768184152.webp",
   "10766457988": "assets/thumbs/10766457988.webp",
   "8770927660": "assets/thumbs/8770927660.webp",
-  "10154654970": "assets/thumbs/10154654970.webp",
-  "10486990560": "assets/thumbs/10486990560.webp"
+  "10154654970": "assets/thumbs/10154654970.png",
+  "10486990560": "assets/thumbs/10486990560.png"
  },
  "games": [
   {
@@ -393,7 +393,7 @@ window.SNAPSHOT = {
    "visits": 258278,
    "playing": 0,
    "favorites": 564,
-   "thumb": "assets/thumbs/10154654970.webp"
+   "thumb": "assets/thumbs/10154654970.png"
   },
   {
    "universeId": 10486990560,
@@ -402,7 +402,7 @@ window.SNAPSHOT = {
    "visits": 233580,
    "playing": 0,
    "favorites": 4115,
-   "thumb": "assets/thumbs/10486990560.webp"
+   "thumb": "assets/thumbs/10486990560.png"
   }
  ]
 };
