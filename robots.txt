@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://16k-caden.vercel.app/sitemap.xml

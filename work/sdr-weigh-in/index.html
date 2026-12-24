@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SDR Fight Night | 16k_Caden</title>
+<meta name="description" content="A 58 second weigh-in that plays live inside Roblox: two fighters, one scale, one belt.">
+<link rel="canonical" href="https://16k-caden.vercel.app/work/sdr-weigh-in/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://16k-caden.vercel.app/work/sdr-weigh-in/">
+<meta property="og:title" content="SDR Fight Night | 16k_Caden"><meta property="og:description" content="A 58 second weigh-in that plays live inside Roblox: two fighters, one scale, one belt.">
+<meta property="og:image" content="https://16k-caden.vercel.app/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Caden","alternateName":"16k_Caden","jobTitle":"Roblox scripter, UI designer and trailer maker","url":"https://16k-caden.vercel.app","sameAs":["https://x.com/Caden__Pro","https://create.roblox.com/talent/creators/867951875","https://www.roblox.com/users/867951875/profile"]}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="/">16k_Caden</a>
+  <nav aria-label="Main"><a href="/work/" aria-current="page">Work</a><a href="/trailers/">Trailers</a><a href="/ui/">UI</a><a href="/games/">Games</a><a href="/hire/">Hire</a></nav>
+  <button class="snd" type="button" aria-pressed="false" aria-label="Background music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sndt">Music off</span></button>
+</header>
+<main id="page" class="light" tabindex="-1">
+
+<div class="proj" style="--world:#f5b80a;--ink:#120d02;--pop:#120d02;--n:15.1">
+<section class="phead"><div class="wrap"><h1>SDR Fight Night</h1><div class="pmeta"><p class="lead">A 58 second weigh-in that plays live inside Roblox: two fighters, one scale, one belt.</p><ul class="lanes" aria-label="What I did"><li class="on"><span>Scripting</span><i></i></li><li class="off"><span>UI design</span><span class="sr">: not on this one</span><i></i></li><li class="on"><span>Trailers</span><i></i></li></ul></div></div></section>
+<section class="pmain"><div class="wrap"><div class="player" data-player data-file="weighin" data-length="58">
+  <div class="screen"><video playsinline preload="none" poster="/assets/img/poster-weighin.webp" aria-label="SDR Fight Night video"></video>
+    <button class="bigplay" type="button" aria-label="Play the SDR Fight Night video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.500z"/></svg><span>Play, 0:58</span></button></div>
+  <div class="ctrl"><button class="pp" type="button" aria-label="Play or pause"><span class="ip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.500z"/></svg></span><span class="iq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4.500h4v15h-4zM13.500 4.500h4v15h-4z"/></svg></span></button>
+    <output class="tc">0:00</output>
+    <div class="cut" role="slider" tabindex="0" aria-label="Position in the video" aria-valuemin="0" aria-valuemax="58" aria-valuenow="0" aria-valuetext="Arena"><span class="seg" data-t="0" style="--a:0.000%;--b:10.345%"><b>Arena</b></span><span class="seg" data-t="6" style="--a:10.345%;--b:5.172%"><b>Host</b></span><span class="seg" data-t="9" style="--a:15.517%;--b:8.621%"><b>Kraven</b></span><span class="seg" data-t="14" style="--a:24.138%;--b:7.759%"><b>First weigh-in</b></span><span class="seg" data-t="18.5" style="--a:31.897%;--b:11.207%"><b>SDR</b></span><span class="seg" data-t="25" style="--a:43.103%;--b:6.897%"><b>Second weigh-in</b></span><span class="seg" data-t="29" style="--a:50.000%;--b:8.621%"><b>The belt</b></span><span class="seg" data-t="34" style="--a:58.621%;--b:17.241%"><b>Face-off</b></span><span class="seg" data-t="44" style="--a:75.862%;--b:5.172%"><b>The shove</b></span><span class="seg" data-t="47" style="--a:81.034%;--b:18.966%"><b>Champion</b></span><i class="head"></i></div>
+    <button class="fs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM4 15h2v3h3v2H4zM18 15h2v5h-5v-2h3z"/></svg></button></div>
+</div></div></section>
+<section class="facts"><div class="wrap"><dl><div><dt>Length</dt><dd>58 s</dd></div><div><dt>Cast</dt><dd>6 characters, 356 fans</dd></div><div><dt>Belt</dt><dd>240,936 triangles</dd></div><div><dt>Cost</dt><dd>about 4.7 ms of script a frame</dd></div><div><dt>Status</dt><dd>Cutscene</dd></div></dl></div></section>
+</div>
+<section class="part script"><div class="wrap"><div class="ptxt"><h2>Scripting</h2><ul><li>One timeline module drives every shot, light, pose and sound.</li><li>Poses are blended in code, with foot placement so nobody slides.</li><li>Working LED screens, a live scale readout and a reacting crowd.</li></ul></div><div class="pics n2"><button type="button" class="pic" data-full="/assets/img/still-weighin-1.webp" aria-label="Open picture 1 of SDR Fight Night, Scripting"><img src="/assets/img/still-weighin-1.webp" srcset="/assets/img/still-weighin-1-s.webp 900w, /assets/img/still-weighin-1.webp 1800w" sizes="(max-width:800px) 92vw, 46vw" width="1800" height="1012" alt="SDR Fight Night, Scripting, picture 1" loading="lazy" decoding="async"></button><button type="button" class="pic" data-full="/assets/img/still-weighin-2.webp" aria-label="Open picture 2 of SDR Fight Night, Scripting"><img src="/assets/img/still-weighin-2.webp" srcset="/assets/img/still-weighin-2-s.webp 900w, /assets/img/still-weighin-2.webp 1800w" sizes="(max-width:800px) 92vw, 46vw" width="1800" height="1012" alt="SDR Fight Night, Scripting, picture 2" loading="lazy" decoding="async"></button></div></div></section>
+<section class="part trailer"><div class="wrap"><div class="ptxt"><h2>Trailers</h2><ul><li>Directed like a broadcast: entrances, close-ups, the face-off and the shove.</li><li>Everything on screen is the game engine, recorded in Studio.</li></ul></div><div class="pics n1"><button type="button" class="pic" data-full="/assets/img/still-weighin-3.webp" aria-label="Open picture 1 of SDR Fight Night, Trailers"><img src="/assets/img/still-weighin-3.webp" srcset="/assets/img/still-weighin-3-s.webp 900w, /assets/img/still-weighin-3.webp 1800w" sizes="(max-width:800px) 92vw, 46vw" width="1800" height="1012" alt="SDR Fight Night, Trailers, picture 1" loading="lazy" decoding="async"></button></div></div></section>
+<a class="next" href="/work/chop-a-lucky-nest/" style="--world:#12752e;--ink:#ffffff;--n:16.7"><span>Next project</span><b>Chop a Lucky Nest</b></a>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <h2>Got a game that needs work?</h2>
+    <p>Add me on Discord and tell me what you need. I usually reply within a few hours. My time zone is GMT+1.</p>
+    <button class="copy" type="button" data-copy="16k_Caden"><span class="copyname">16k_Caden</span><span class="copyhint" aria-live="polite">Copy Discord name</span></button>
+    <div class="ends"><p class="links"><a href="https://x.com/Caden__Pro" rel="me noopener" target="_blank">@Caden__Pro on X</a><a href="https://create.roblox.com/talent/creators/867951875" rel="me noopener" target="_blank">Talent Hub</a><a href="https://www.roblox.com/users/867951875/profile" rel="me noopener" target="_blank">Roblox profile</a></p>
+    <p class="credit">Music: "Luxury Life" by Kulakovka</p></div>
+  </div>
+</footer>
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
