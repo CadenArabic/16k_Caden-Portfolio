@@ -7,7 +7,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {
-      "source": "/assets/(video|audio|img|thumbs)/(.*)",
+      "source": "/assets/(video|trailers|audio|img|thumbs)/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     },
     {
