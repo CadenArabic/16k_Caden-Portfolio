@@ -101,19 +101,20 @@
   }
 
   /* ---- video players ---- */
-  /* Trailers are cut into 2 second pieces (assets/trailers), so leaving one wastes one small piece
+  /* Trailers are cut into 2 second pieces (assets/stream), so leaving one wastes one small piece
      and the picture quality follows the visitor's connection. */
   let playing = null, speed = Math.min(8e6, ((navigator.connection && navigator.connection.downlink) || 5) * 7e5), lib = null;
   const getLib = () => lib ||= new Promise((ok) => { const s = document.createElement("script"); s.src = "/assets/vendor/hls.light.min.js"; s.onload = s.onerror = ok; document.head.append(s); });
-  /* First pieces already fetched: address -> { data, ms }. The player takes them from here before asking the server. */
+  /* First pieces already fetched: address -> { data }. The player takes them from here before asking the server. */
   const warm = new Map();
+  const measure = (bytes, ms) => { if (bytes > 150000 && ms > 0) speed = speed * 0.6 + (bytes * 8000 / ms) * 0.4; };
   let WarmLoader = null;
   const warmLoader = () => WarmLoader ||= class extends Hls.DefaultConfig.loader {
     load(ctx, cfg, cb) {
       const hit = !ctx.rangeEnd && warm.get(ctx.url);
       if (!hit) { super.load(ctx, cfg, cb); return; }
       const s = this.stats, now = performance.now(), n = hit.data.byteLength;
-      s.loading.start = now - hit.ms - 40; s.loading.first = now - hit.ms; s.loading.end = now; s.loaded = s.total = n;
+      s.kept = true; s.loading.start = s.loading.first = s.loading.end = now; s.loaded = s.total = n;
       const data = ctx.responseType === "arraybuffer" ? hit.data.slice(0) : new TextDecoder().decode(hit.data);
       queueMicrotask(() => { if (!s.aborted && !this.gone) cb.onSuccess({ url: ctx.url, data, code: 200 }, s, ctx, null); });
     }
@@ -127,8 +128,8 @@
     if (boxes.length && !thrifty) {
       const stop = new AbortController(), wait = setTimeout(async () => {
         for (const b of boxes) for (const f of ["index.m3u8", "720/list.m3u8", "720/init.mp4", "720/000.m4s"]) {
-          const u = new URL(`/assets/trailers/${b.dataset.file}/${f}`, location.href).href;
-          if (!warm.has(u)) try { const r = await fetch(u, { signal: stop.signal }), t = performance.now(); if (r.ok) warm.set(u, { data: await r.arrayBuffer(), ms: performance.now() - t }); } catch { return; }
+          const u = new URL(`/assets/stream/${b.dataset.file}/${f}`, location.href).href;
+          if (!warm.has(u)) try { const t = performance.now(), r = await fetch(u, { signal: stop.signal }); if (r.ok) { warm.set(u, { data: await r.arrayBuffer() }); measure(warm.get(u).data.byteLength, performance.now() - t); } } catch { return; }
         }
       }, 600);
       off.push(() => { clearTimeout(wait); stop.abort(); });
@@ -139,20 +140,30 @@
       let hls = null, loaded = false;
       const load = () => {
         if (loaded) return; loaded = true;
-        const list = `/assets/trailers/${box.dataset.file}/index.m3u8`;
+        const list = `/assets/stream/${box.dataset.file}/index.m3u8`;
         if (window.Hls && Hls.isSupported()) {
-          hls = new Hls({ maxBufferLength: 12, maxMaxBufferLength: 20, backBufferLength: 30, startLevel: 0, loader: warmLoader(), abrEwmaDefaultEstimate: speed, abrEwmaDefaultEstimateMax: 2e7 });
+          hls = new Hls({ maxBufferLength: 12, maxMaxBufferLength: 20, backBufferLength: 30, startLevel: 0, loader: warmLoader() });
           hls.on(Hls.Events.ERROR, (_, e) => {
             if (!e.fatal) return;
             if (e.type === Hls.ErrorTypes.MEDIA_ERROR && !hls.fixed) { hls.fixed = true; hls.recoverMediaError(); return; }
             const t = v.currentTime, go = !v.paused; hls.destroy(); hls = null; v.src = whole; v.currentTime = t; if (go) v.play().catch(() => {});
           });
-          if (thrifty || small() || innerWidth * devicePixelRatio <= 1200) hls.autoLevelCapping = 0;
+          /* Quality is chosen between pieces, never in the middle of one, so nothing is downloaded twice.
+             It starts in 720p and uses 1080p once the measured speed and the video loaded ahead can carry it. */
+          const big = !thrifty && !small() && innerWidth * devicePixelRatio > 1200, mine = hls;
+          hls.on(Hls.Events.MANIFEST_PARSED, () => { mine.loadLevel = 0; });
+          hls.on(Hls.Events.FRAG_LOADED, (_, d) => {
+            const s = d.frag.stats, top = mine.levels.length - 1;
+            if (!s.kept) measure(s.total, s.loading.end - s.loading.start);
+            const need = mine.levels[top].averageBitrate || 6e6, ahead = d.frag.start + d.frag.duration - v.currentTime, wait = need * 3 / speed;
+            const want = big && speed > need * (mine.loadLevel === top ? 0.95 : 1.2) && ahead > Math.max(mine.loadLevel === top ? 2.5 : 3.5, wait * 2.5) ? top : 0;
+            if (want !== mine.loadLevel) mine.loadLevel = want;
+          });
           hls.loadSource(list); hls.attachMedia(v);
         } else { v.preload = "auto"; v.src = v.canPlayType("application/vnd.apple.mpegurl") ? list : whole; }
       };
       const whole = `/assets/video/${box.dataset.file}-720.mp4`;
-      const unload = () => { if (hls) { speed = hls.bandwidthEstimate || speed; hls.destroy(); hls = null; } v.removeAttribute("src"); v.load(); loaded = false; };
+      const unload = () => { if (hls) { hls.destroy(); hls = null; } v.removeAttribute("src"); v.load(); loaded = false; };
       const hold = (x) => { if (x !== held) { held = x; music.hold(x ? 1 : -1); } };
       const play = () => { if (playing && playing !== v) playing.free(); playing = v; box.classList.add("live"); const go = () => { if (playing === v) { load(); v.play().catch(() => {}); } }; window.Hls ? go() : getLib().then(go); };
       /* Unload a trailer when another one starts, so it stops downloading. */
@@ -177,6 +188,11 @@
       v.addEventListener("play", () => { pp.classList.add("on"); hold(true); cancelAnimationFrame(raf); loop(); });
       v.addEventListener("pause", () => { pp.classList.remove("on"); hold(false); cancelAnimationFrame(raf); draw(); });
       v.addEventListener("seeked", draw);
+      v.addEventListener("seeking", () => {
+        if (!hls || !hls.levels || !hls.levels.length || hls.loadLevel === 0) return;
+        const b = v.buffered; for (let i = 0; i < b.length; i++) if (v.currentTime >= b.start(i) - 0.1 && v.currentTime < b.end(i)) return;
+        hls.loadLevel = 0;
+      });
       v.addEventListener("ended", () => { box.classList.remove("live"); v.currentTime = 0; });
       $(".bigplay", box).addEventListener("click", play); v.addEventListener("click", toggle); pp.addEventListener("click", toggle);
       const where = (e) => { const r = cut.getBoundingClientRect(); return (e.clientX - r.left) / r.width * len; };
